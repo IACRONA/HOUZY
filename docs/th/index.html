@@ -94,10 +94,10 @@
    },
    {
     "@type": "Question",
-    "name": "T6 กับ T8 ต่างกันอย่างไร?",
+    "name": "T8, T9 และ T10 ต่างกันอย่างไร?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "T6 คือลิมิตเตอร์หกย่านที่นุ่มนวล T8 เปลี่ยนเกนเฉพาะตรงที่คลื่นตัดศูนย์ เบสและคิกจึงถูกลดลงโดยไม่เปลี่ยนรูปทรง HOUZY มีทั้งสองแบบ เลือกด้วยหูได้เลย"
+     "text": "ทั้งสามคุมเบสและตัวเสียงของคิก T8 เปลี่ยนเกนเฉพาะตรงที่คลื่นตัดศูนย์ แต่ละครึ่งคลื่นจึงคงรูปทรง T9 ตามเอนเวโลปของเบสและปล่อยโน้ตซับยาว ๆ อย่างนุ่มนวล T10 ซึ่งเป็นค่าเริ่มต้น ให้ย่านต่ำที่สะอาดและแน่น: ทุกย่านทำงานไปด้วยกัน คิกยังเป็นเสียงเดียว และสมดุลโทนไม่เลื่อน สลับขณะเพลงเล่นแล้วเลือกด้วยหู"
     }
    },
    {
@@ -182,7 +182,7 @@
 <script src="/vendor/framer-motion/dom.js" defer></script>
 <script src="/orb.js" defer></script>
 <script src="/site.js?v=20261121a" defer></script>
-<script src="/i18n.js?v=20261202a" defer></script>
+<script src="/i18n.js?v=20261202b" defer></script>
 <script src="/flurik.js?v=20261116a" defer></script>
 <script src="/plugin.js?v=20261202a" defer></script>
 <script src="/houzy-live.js?v=20261202a" defer></script>
@@ -353,7 +353,7 @@
       <p class="lead" data-i18n="8">HOUZY คือปลั๊กอินคอมเพรสเซอร์สำหรับงานมาสเตอริง (VST3, AU) บน Windows และ macOS บีบอัดเสียงสม่ำเสมอทุกย่านความถี่ ท่อนดังและท่อนเบาถูกบีบอัดแบบเดียวกัน</p>
       <p class="tech4"><a class="tech4-n" href="#top" aria-label="4">4</a><span class="tech4-t" data-i18n="105">สี่เทคโนโลยีที่สร้างขึ้นใหม่ทั้งหมด รวมอยู่ในปลั๊กอินเดียว: บีบอัดแยกทีละโทนโดยไม่มีเกนร่วม, คลิปเปอร์ที่หักล้างพีคแทนการตัดทิ้ง, ลิมิตเตอร์ที่ขยับเกนเฉพาะตอนคลื่นตัดศูนย์ และการตั้งเวลาเป็นรอบคลื่นและเศษส่วนของห้องเพลง</span></p>
     </div>
-    <p class="soon" data-i18n="131">ใหม่ V5.4 (ลิมิเตอร์ T10)</p>
+    <div class="soon glass" data-i18n="131">ใหม่ V5.4 (ลิมิเตอร์ T10)</div>
     <div class="plugin" id="panel" role="img" aria-label="หน้าต่างปลั๊กอิน HOUZY" data-i18n-a="aria-label:95">
       <img src="/img/plugin/t0/chrome.webp?v=20261202a" width="1480" height="1000" alt="หน้าต่างปลั๊กอินคอมเพรสเซอร์มาสเตอริง HOUZY" fetchpriority="high" data-i18n-a="alt:96">
       <div class="porb" aria-hidden="true"></div>
@@ -421,11 +421,11 @@
             </div>
           </div>
           <div class="panel" id="p-t8" data-ch="t8">
-            <h2 data-i18n="29">T8 — ลิมิตเตอร์ครึ่งคลื่น</h2>
+            <h2 data-i18n="29">T10 — ย่านต่ำที่สะอาดและแน่น</h2>
             <div class="cols">
               <p data-i18n="30">ลิมิตเตอร์ทั่วไปขยับเกนทุกครั้งที่จำเป็น บ่อยครั้งกลางคลื่นพอดี บนคิกหรือเบสนั่นทำให้ตัวคลื่นบิดงอ และคุณได้ยินเป็นความหยาบในทุกจังหวะ</p>
-              <p data-i18n="31"><b>T8 เปลี่ยนเกนเฉพาะตรงที่คลื่นตัดศูนย์</b> แต่ละครึ่งคลื่นของคิกและเบสถูกลดลงทั้งชิ้น รูปทรงจึงคงเดิมทุกประการ เปลี่ยนแค่ความสูง</p>
-              <p class="small" data-i18n="32">พัฒนาเองโดยเรา ใหม่ใน HOUZY 5 ในการทดสอบคิกของเรา สะอาดกว่า T6 ประมาณ 5–6 dB ที่ความดังเท่ากัน อยู่บนสวิตช์ T6 | T8</p>
+              <p data-i18n="31"><b>T10 รักษาเบสให้เต็มกำลังและสะอาด ไม่มีเสียงแตก</b> ทุกย่านทำงานไปด้วยกัน: คิกยังเป็นเสียงเดียว และสมดุลโทนไม่เลื่อน</p>
+              <p class="small" data-i18n="32">ใหม่ใน HOUZY 5.4 และเปิดเป็นค่าเริ่มต้น อยู่บนสวิตช์ T8 | T9 | T10</p>
             </div>
           </div>
           <div class="panel" id="p-cycles" data-ch="cycles">
@@ -439,7 +439,7 @@
             <h2 data-i18n="36">ทุกอย่างที่มาสเตอร์บัสต้องการ</h2>
             <ul class="cols">
               <li data-i18n="37"><b>AUTO GAIN</b> — คืนกลับมาเท่ากับที่การบีบอัดเอาไป</li>
-              <li data-i18n="38"><b>สเปกตรัลลิมิตเตอร์</b> — T6 (6 ย่าน) หรือ T8 (เกนขยับเฉพาะตอนคลื่นตัดศูนย์ ใน HOUZY): พีคของเบสไม่เคยกดย่านสูง</li>
+              <li data-i18n="38"><b>สเปกตรัลลิมิตเตอร์</b> — T8, T9 หรือ T10 (ค่าเริ่มต้น) บนหกย่าน: ย่านต่ำยังสะอาดและแน่นที่ความดังเต็มที่</li>
               <li data-i18n="39"><b>GAIN MATCH</b> — BYPASS เปรียบเทียบคาแรกเตอร์ ไม่ใช่ความดัง</li>
               <li data-i18n="40"><b>DASH</b> — จากมีพันช์ไปสู่ความสม่ำเสมอ: ปุ่มเดียวแลกไดนามิกกับระดับเสียงที่นิ่ง</li>
               <li data-i18n="41"><b>UPWARD</b> — ยกส่วนที่เบา: หางเสียง ความโปร่ง รายละเอียด</li>
@@ -468,7 +468,7 @@
       </div>
 
       <div class="tabs right">
-        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">ลิมิตเตอร์ T8 <em>ใหม่</em></b><small data-i18n="57">เกนขยับเฉพาะที่ศูนย์</small></span></button>
+        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">ลิมิตเตอร์ T10 <em>ใหม่</em></b><small data-i18n="57">ย่านต่ำสะอาดและแน่น</small></span></button>
         <button class="tab glass" type="button" data-ch="cycles" data-angle="90" aria-controls="p-cycles"><span class="n">05</span><span class="tt"><b data-i18n="58">CYCLES / NOTE</b><small data-i18n="59">แอทแทคเป็นรอบ รีลีสเป็นจังหวะ</small></span></button>
         <button class="tab glass" type="button" data-ch="more" data-angle="120" aria-controls="p-more"><span class="n">06</span><span class="tt"><b data-i18n="60">มีอะไรอีกข้างใน</b><small data-i18n="61">เครื่องมืออีกสิบสามอย่าง</small></span></button>
       </div>
@@ -531,11 +531,11 @@
         <ul class="sale-tech">
           <li data-i18n="120"><b>เอนจิน HOUZY</b> — บีบอัดทุกโทนแยกกัน: ไม่มีเกนร่วม ไม่มีอาการปั๊ม</li>
           <li data-i18n="121"><b>คลิปเปอร์ ACR</b> — หักล้างพีคแทนการตัดทิ้ง พันช์จึงยังอยู่</li>
-          <li data-i18n="122"><b>ลิมิตเตอร์ T8</b> — ขยับเกนเฉพาะตอนคลื่นตัดศูนย์: เบสและคิกคงรูปทรงเดิม</li>
+          <li data-i18n="122"><b>ลิมิตเตอร์ T10</b> — ย่านต่ำที่สะอาดและแน่น: เบสเต็มกำลัง ไม่มีเสียงแตก</li>
           <li data-i18n="123"><b>CYCLES / NOTE</b> — แอทแทคเป็นรอบคลื่น รีลีสเป็นเศษส่วนของห้องเพลง</li>
         </ul>
         <div class="sale-keys"><a class="cta buy" href="https://acronawar.gumroad.com/l/houzy" target="_blank" rel="noopener" data-i18n="13">ซื้อ HOUZY</a><a class="pill" data-home="download.html" href="/th/download.html" data-i18n="117">ดาวน์โหลดฟรี</a></div>
-        <p class="sale-note"><span data-i18n="66">ใหม่ในเวอร์ชัน 5: ดีไซน์ Liquid Glass, ห้าธีม, สี่สีของทรงกลม, ลิมิตเตอร์ T8 และใช้ CPU น้อยลงหนึ่งในสาม</span> <span data-i18n="118">ชำระเงินอย่างปลอดภัยผ่าน Gumroad</span></p>
+        <p class="sale-note"><span data-i18n="66">ใหม่ในเวอร์ชัน 5: ดีไซน์ Liquid Glass, ห้าธีม, สี่สีของทรงกลม, ลิมิตเตอร์ T8, T9 และ T10 และใช้ CPU น้อยลงหนึ่งในสาม</span> <span data-i18n="118">ชำระเงินอย่างปลอดภัยผ่าน Gumroad</span></p>
       </div>
     </div>
   </section>
@@ -551,7 +551,7 @@
       </div>
       <div class="glass faq-list" data-reveal>
         <details><summary data-i18n="70">HOUZY ราคาเท่าไร?</summary><p data-i18n="71">$69 จ่ายครั้งเดียว: ใบอนุญาตตลอดชีพสำหรับคอมพิวเตอร์สองเครื่อง มีทดลองใช้ฟรี 14 วัน คุณจึงลองกับเพลงของตัวเองก่อนได้</p></details>
-        <details><summary data-i18n="72">T6 กับ T8 ต่างกันอย่างไร?</summary><p data-i18n="73">T6 คือลิมิตเตอร์หกย่านที่นุ่มนวล T8 เปลี่ยนเกนเฉพาะตรงที่คลื่นตัดศูนย์ เบสและคิกจึงถูกลดลงโดยไม่เปลี่ยนรูปทรง HOUZY มีทั้งสองแบบ เลือกด้วยหูได้เลย</p></details>
+        <details><summary data-i18n="72">T8, T9 และ T10 ต่างกันอย่างไร?</summary><p data-i18n="73">ทั้งสามคุมเบสและตัวเสียงของคิก T8 เปลี่ยนเกนเฉพาะตรงที่คลื่นตัดศูนย์ แต่ละครึ่งคลื่นจึงคงรูปทรง T9 ตามเอนเวโลปของเบสและปล่อยโน้ตซับยาว ๆ อย่างนุ่มนวล T10 ซึ่งเป็นค่าเริ่มต้น ให้ย่านต่ำที่สะอาดและแน่น: ทุกย่านทำงานไปด้วยกัน คิกยังเป็นเสียงเดียว และสมดุลโทนไม่เลื่อน สลับขณะเพลงเล่นแล้วเลือกด้วยหู</p></details>
         <details><summary data-i18n="74">เสียงของฉันออกจากคอมพิวเตอร์ไหม?</summary><p data-i18n="75">ไม่เลย การประมวลผลทั้งหมดเกิดขึ้นบนเครื่องของคุณ ปลั๊กอินออนไลน์เพียงเพื่อตรวจหาอัปเดต (ปิดได้) และเปิดใช้งานใบอนุญาต รายละเอียดอยู่ใน<a href="/privacy.html">นโยบายความเป็นส่วนตัว</a> (ภาษาอังกฤษ)</p></details>
         <details><summary data-i18n="76">การคืนเงินทำอย่างไร?</summary><p data-i18n="77">ภายใน 14 วันหลังซื้อ ก่อนอื่นให้ยกเลิกการเปิดใช้งานในปลั๊กอิน (หน้าต่างใบอนุญาต → DEACTIVATE) สิทธิผู้บริโภคตามกฎหมายของคุณไม่ได้รับผลกระทบ ดู<a href="/terms.html#refunds">เงื่อนไขการขาย</a> (ภาษาอังกฤษ)</p></details>
         <details><summary data-i18n="78">ใช้กับแทร็กเดี่ยวได้ไหม ไม่ใช่แค่มาสเตอร์?</summary><p data-i18n="79">ได้ บนแทร็กหรือบัสใดก็ได้ HOUZY วิเคราะห์ทุกโทนแยกกัน จึงใช้ CPU มากกว่าคอมเพรสเซอร์ทั่วไป</p></details>

@@ -34,7 +34,7 @@
  "technologies": [
   "HOUZY engine: per-tone envelopes, no shared gain",
   "ACR clipper: cancels peaks with a short pulse instead of slicing",
-  "T8 limiter: changes gain only at zero crossings",
+  "T10 limiter (default): a clean, solid low end; T8 and T9 on the same switch",
   "CYCLES / NOTE: attack in wave cycles, release in beat fractions"
  ],
  "languages": [
@@ -88,6 +88,7 @@
     "ACR clipper",
     "T8 half-wave limiter",
     "T9 envelope limiter",
+    "T10 limiter (default)",
     "six linear-phase bands",
     "TRUE PEAK"
    ],

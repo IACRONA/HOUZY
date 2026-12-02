@@ -94,10 +94,10 @@
    },
    {
     "@type": "Question",
-    "name": "Czym różnią się T6 i T8?",
+    "name": "Czym różnią się T8, T9 i T10?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "T6 to płynny sześciopasmowy limiter. T8 zmienia gain tylko w punktach, gdzie fala przechodzi przez zero, więc bas i kick są obniżane bez zmiany kształtu. W HOUZY są oba, wybierasz na ucho."
+     "text": "Wszystkie trzy trzymają bas i ciało kicka. T8 zmienia gain tylko w punktach, gdzie fala przechodzi przez zero, więc każda półfala zachowuje kształt. T9 śledzi obwiednię basu i płynnie puszcza długie nuty sub. T10, domyślny, daje czysty i zwarty dół: wszystkie pasma pracują razem, kick zostaje jednym dźwiękiem, a balans tonalny nie pływa. Przełączaj w trakcie odtwarzania i wybierz na ucho."
     }
    },
    {
@@ -182,7 +182,7 @@
 <script src="/vendor/framer-motion/dom.js" defer></script>
 <script src="/orb.js" defer></script>
 <script src="/site.js?v=20261121a" defer></script>
-<script src="/i18n.js?v=20261202a" defer></script>
+<script src="/i18n.js?v=20261202b" defer></script>
 <script src="/flurik.js?v=20261116a" defer></script>
 <script src="/plugin.js?v=20261202a" defer></script>
 <script src="/houzy-live.js?v=20261202a" defer></script>
@@ -353,7 +353,7 @@
       <p class="lead" data-i18n="8">HOUZY to wtyczka kompresora masteringowego (VST3, AU) dla Windows i macOS. Równa kompresja w całym paśmie. Głośne i ciche fragmenty są kompresowane tak samo.</p>
       <p class="tech4"><a class="tech4-n" href="#top" aria-label="4">4</a><span class="tech4-t" data-i18n="105">Cztery technologie stworzone od zera, wszystkie w jednej wtyczce: kompresja każdego tonu bez wspólnego gainu, clipper, który wygasza szczyty zamiast je obcinać, limiter, który zmienia gain tylko w przejściach przez zero, oraz czasy ustawiane w okresach fali i ułamkach taktu.</span></p>
     </div>
-    <p class="soon" data-i18n="131">Nowa V5.4 (limiter T10)</p>
+    <div class="soon glass" data-i18n="131">Nowa V5.4 (limiter T10)</div>
     <div class="plugin" id="panel" role="img" aria-label="Okno wtyczki HOUZY" data-i18n-a="aria-label:95">
       <img src="/img/plugin/t0/chrome.webp?v=20261202a" width="1480" height="1000" alt="Okno wtyczki kompresora masteringowego HOUZY" fetchpriority="high" data-i18n-a="alt:96">
       <div class="porb" aria-hidden="true"></div>
@@ -421,11 +421,11 @@
             </div>
           </div>
           <div class="panel" id="p-t8" data-ch="t8">
-            <h2 data-i18n="29">T8 — limiter półfalowy.</h2>
+            <h2 data-i18n="29">T10 — czysty i zwarty dół.</h2>
             <div class="cols">
               <p data-i18n="30">Zwykły limiter zmienia gain, kiedy tylko musi, często w samym środku fali. Na kicku i basie wygina to samą falę, a ty słyszysz to jako ziarno w każdym uderzeniu.</p>
-              <p data-i18n="31"><b>T8 zmienia gain tylko tam, gdzie fala przechodzi przez zero.</b> Każda półfala kicka i basu jest obniżana w całości, więc jej kształt zostaje dokładnie taki, jaki był. Zmienia się tylko wysokość.</p>
-              <p class="small" data-i18n="32">Nasze własne rozwiązanie, nowość w HOUZY 5. W naszych testach na kickach około 5–6 dB czystszy niż T6 przy tej samej głośności. Na przełączniku T6 | T8.</p>
+              <p data-i18n="31"><b>T10 trzyma bas z pełną mocą i czysty, bez trzeszczenia.</b> Wszystkie pasma pracują razem: kick zostaje jednym dźwiękiem, a balans tonalny nie pływa.</p>
+              <p class="small" data-i18n="32">Nowość w HOUZY 5.4, włączony domyślnie. Na przełączniku T8 | T9 | T10.</p>
             </div>
           </div>
           <div class="panel" id="p-cycles" data-ch="cycles">
@@ -439,7 +439,7 @@
             <h2 data-i18n="36">Wszystko, czego potrzebuje szyna master.</h2>
             <ul class="cols">
               <li data-i18n="37"><b>AUTO GAIN</b> — oddaje dokładnie tyle, ile zabrała kompresja.</li>
-              <li data-i18n="38"><b>Limiter widmowy</b> — T6 (6 pasm) lub T8 (gain zmienia się tylko w przejściach przez zero, w HOUZY): szczyt basu nigdy nie przygniata gór.</li>
+              <li data-i18n="38"><b>Limiter widmowy</b> — T8, T9 lub T10 (domyślny) na sześciu pasmach: dół zostaje czysty i zwarty przy pełnej głośności.</li>
               <li data-i18n="39"><b>GAIN MATCH</b> — BYPASS porównuje charakter, nie głośność.</li>
               <li data-i18n="40"><b>DASH</b> — od punchu do równości: jedno pokrętło zamienia dynamikę na stały poziom.</li>
               <li data-i18n="41"><b>UPWARD</b> — podnosi to, co ciche: ogony, powietrze, detale.</li>
@@ -468,7 +468,7 @@
       </div>
 
       <div class="tabs right">
-        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">Limiter T8 <em>nowość</em></b><small data-i18n="57">Gain zmienia się tylko w zerze</small></span></button>
+        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">Limiter T10 <em>nowość</em></b><small data-i18n="57">Czysty i zwarty dół</small></span></button>
         <button class="tab glass" type="button" data-ch="cycles" data-angle="90" aria-controls="p-cycles"><span class="n">05</span><span class="tt"><b data-i18n="58">CYCLES / NOTE</b><small data-i18n="59">Atak w okresach, release w taktach</small></span></button>
         <button class="tab glass" type="button" data-ch="more" data-angle="120" aria-controls="p-more"><span class="n">06</span><span class="tt"><b data-i18n="60">Co jeszcze jest w środku</b><small data-i18n="61">Trzynaście kolejnych narzędzi</small></span></button>
       </div>
@@ -531,11 +531,11 @@
         <ul class="sale-tech">
           <li data-i18n="120"><b>Silnik HOUZY</b> — kompresuje każdy ton osobno: bez wspólnego gainu, bez pompowania</li>
           <li data-i18n="121"><b>Clipper ACR</b> — wygasza szczyty zamiast je obcinać, więc punch zostaje</li>
-          <li data-i18n="122"><b>Limiter T8</b> — zmienia gain tylko w przejściach przez zero: bas i kick zachowują kształt</li>
+          <li data-i18n="122"><b>Limiter T10</b> — czysty i zwarty dół: bas z pełną mocą, bez trzeszczenia</li>
           <li data-i18n="123"><b>CYCLES / NOTE</b> — atak w okresach fali, release w ułamkach taktu</li>
         </ul>
         <div class="sale-keys"><a class="cta buy" href="https://acronawar.gumroad.com/l/houzy" target="_blank" rel="noopener" data-i18n="13">Kup HOUZY</a><a class="pill" data-home="download.html" href="/pl/download.html" data-i18n="117">Pobierz za darmo</a></div>
-        <p class="sale-note"><span data-i18n="66">Nowość w 5: design Liquid Glass, pięć motywów, cztery kolory kuli, limiter T8 i o jedną trzecią mniejsze obciążenie procesora.</span> <span data-i18n="118">Bezpieczna płatność przez Gumroad.</span></p>
+        <p class="sale-note"><span data-i18n="66">Nowość w 5: design Liquid Glass, pięć motywów, cztery kolory kuli, limitery T8, T9 i T10 oraz o jedną trzecią mniejsze obciążenie procesora.</span> <span data-i18n="118">Bezpieczna płatność przez Gumroad.</span></p>
       </div>
     </div>
   </section>
@@ -551,7 +551,7 @@
       </div>
       <div class="glass faq-list" data-reveal>
         <details><summary data-i18n="70">Ile kosztuje HOUZY?</summary><p data-i18n="71">$69, jedna płatność: dożywotnia licencja na dwa komputery. Jest 14-dniowa wersja próbna, więc najpierw możesz sprawdzić wtyczkę na własnych utworach.</p></details>
-        <details><summary data-i18n="72">Czym różnią się T6 i T8?</summary><p data-i18n="73">T6 to płynny sześciopasmowy limiter. T8 zmienia gain tylko w punktach, gdzie fala przechodzi przez zero, więc bas i kick są obniżane bez zmiany kształtu. W HOUZY są oba, wybierasz na ucho.</p></details>
+        <details><summary data-i18n="72">Czym różnią się T8, T9 i T10?</summary><p data-i18n="73">Wszystkie trzy trzymają bas i ciało kicka. T8 zmienia gain tylko w punktach, gdzie fala przechodzi przez zero, więc każda półfala zachowuje kształt. T9 śledzi obwiednię basu i płynnie puszcza długie nuty sub. T10, domyślny, daje czysty i zwarty dół: wszystkie pasma pracują razem, kick zostaje jednym dźwiękiem, a balans tonalny nie pływa. Przełączaj w trakcie odtwarzania i wybierz na ucho.</p></details>
         <details><summary data-i18n="74">Czy mój dźwięk opuszcza komputer?</summary><p data-i18n="75">Nigdy. Całe przetwarzanie odbywa się na twoim komputerze. Wtyczka łączy się z siecią tylko po to, by sprawdzić aktualizacje (można to wyłączyć) i aktywować licencję. Szczegóły w <a href="/privacy.html">Polityce prywatności</a> (po angielsku).</p></details>
         <details><summary data-i18n="76">Jak działają zwroty?</summary><p data-i18n="77">W ciągu 14 dni od zakupu. Najpierw zwolnij aktywację we wtyczce (okno licencji → DEACTIVATE). Twoje ustawowe prawa konsumenta pozostają nienaruszone. Zobacz <a href="/terms.html#refunds">Warunki sprzedaży</a> (po angielsku).</p></details>
         <details><summary data-i18n="78">Czy mogę używać go na pojedynczych ścieżkach, nie tylko na masterze?</summary><p data-i18n="79">Tak, na dowolnej ścieżce lub szynie. HOUZY analizuje każdy ton osobno, więc obciążenie procesora jest wyższe niż w zwykłym kompresorze.</p></details>

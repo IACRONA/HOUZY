@@ -8,8 +8,8 @@
    "answer": "$69, one payment: a lifetime licence for two computers. There is a 14-day free trial, so you can check it on your own tracks first."
   },
   {
-   "question": "What is the difference between T6 and T8?",
-   "answer": "T6 is a smooth six-band limiter. T8 changes its gain only at the zero crossings of the wave, so the bass and kick are lowered without changing their shape. Both are in HOUZY, and you choose by ear."
+   "question": "What is the difference between T8, T9 and T10?",
+   "answer": "All three hold the bass and the body of the kick. T8 changes its gain only at the zero crossings of the wave, so each half-wave keeps its shape. T9 follows the envelope of the bass and releases long sub notes smoothly. T10, the default, gives a clean, solid low end: all bands work together, so the kick stays one sound and the tonal balance doesn't drift. Switch while the track plays and choose by ear."
   },
   {
    "question": "Does my audio leave my computer?",

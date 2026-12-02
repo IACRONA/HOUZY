@@ -94,10 +94,10 @@
    },
    {
     "@type": "Question",
-    "name": "Qual è la differenza tra T6 e T8?",
+    "name": "Qual è la differenza tra T8, T9 e T10?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "T6 è un limiter morbido a sei bande. T8 cambia il guadagno solo ai passaggi per lo zero dell'onda, così basso e kick vengono abbassati senza cambiare forma. Entrambi sono in HOUZY e scegli a orecchio."
+     "text": "Tutti e tre tengono il basso e il corpo del kick. T8 cambia il guadagno solo ai passaggi per lo zero dell'onda, così ogni semionda mantiene la sua forma. T9 segue l'inviluppo del basso e rilascia con morbidezza le lunghe note di sub. T10, il default, dà un basso pulito e compatto: tutte le bande lavorano insieme, il kick resta un solo suono e il bilanciamento tonale non si sposta. Cambia mentre il brano suona e scegli a orecchio."
     }
    },
    {
@@ -182,7 +182,7 @@
 <script src="/vendor/framer-motion/dom.js" defer></script>
 <script src="/orb.js" defer></script>
 <script src="/site.js?v=20261121a" defer></script>
-<script src="/i18n.js?v=20261202a" defer></script>
+<script src="/i18n.js?v=20261202b" defer></script>
 <script src="/flurik.js?v=20261116a" defer></script>
 <script src="/plugin.js?v=20261202a" defer></script>
 <script src="/houzy-live.js?v=20261202a" defer></script>
@@ -353,7 +353,7 @@
       <p class="lead" data-i18n="8">HOUZY è un plugin compressore di mastering (VST3, AU) per Windows e macOS. Compressione uniforme su tutte le frequenze. I passaggi forti e quelli deboli vengono compressi allo stesso modo.</p>
       <p class="tech4"><a class="tech4-n" href="#top" aria-label="4">4</a><span class="tech4-t" data-i18n="105">Quattro tecnologie costruite da zero, tutte in un solo plugin: compressione per singola tonalità senza guadagno comune, un clipper che annulla i picchi invece di tagliarli, un limiter che sposta il guadagno solo ai passaggi per lo zero, e tempi impostati in cicli d'onda e frazioni di battuta.</span></p>
     </div>
-    <p class="soon" data-i18n="131">Nuova V5.4 (limiter T10)</p>
+    <div class="soon glass" data-i18n="131">Nuova V5.4 (limiter T10)</div>
     <div class="plugin" id="panel" role="img" aria-label="La finestra del plugin HOUZY" data-i18n-a="aria-label:95">
       <img src="/img/plugin/t0/chrome.webp?v=20261202a" width="1480" height="1000" alt="Finestra del plugin di mastering HOUZY" fetchpriority="high" data-i18n-a="alt:96">
       <div class="porb" aria-hidden="true"></div>
@@ -421,11 +421,11 @@
             </div>
           </div>
           <div class="panel" id="p-t8" data-ch="t8">
-            <h2 data-i18n="29">T8 — il limiter a mezza onda.</h2>
+            <h2 data-i18n="29">T10 — un basso pulito e compatto.</h2>
             <div class="cols">
               <p data-i18n="30">Un limiter ordinario muove il suo guadagno ogni volta che serve, spesso proprio a metà di un'onda. Su un kick o un basso questo piega l'onda stessa, e lo senti come grana dentro ogni colpo.</p>
-              <p data-i18n="31"><b>T8 cambia il guadagno solo dove l'onda attraversa lo zero.</b> Ogni semionda del kick e del basso viene abbassata come un blocco unico, quindi la sua forma resta esattamente com'era. Cambia solo la sua altezza.</p>
-              <p class="small" data-i18n="32">Un nostro progetto, novità di HOUZY 5. Nei nostri test sul kick circa 5–6 dB più pulito del T6 a pari volume. Sull'interruttore T6 | T8.</p>
+              <p data-i18n="31"><b>T10 tiene il basso a piena forza e pulito, senza scricchiolii.</b> Tutte le bande lavorano insieme: il kick resta un solo suono e il bilanciamento tonale non si sposta.</p>
+              <p class="small" data-i18n="32">Novità di HOUZY 5.4, attivo di default. Sull'interruttore T8 | T9 | T10.</p>
             </div>
           </div>
           <div class="panel" id="p-cycles" data-ch="cycles">
@@ -439,7 +439,7 @@
             <h2 data-i18n="36">Tutto ciò che serve a un bus master.</h2>
             <ul class="cols">
               <li data-i18n="37"><b>AUTO GAIN</b> — restituisce esattamente ciò che la compressione ha tolto.</li>
-              <li data-i18n="38"><b>Limiter spettrale</b> — T6 (6 bande) o T8 (il guadagno si muove solo ai passaggi per lo zero, in HOUZY): un picco di basso non abbassa mai gli acuti.</li>
+              <li data-i18n="38"><b>Limiter spettrale</b> — T8, T9 o T10 (default) su sei bande: il basso resta pulito e compatto a pieno volume.</li>
               <li data-i18n="39"><b>GAIN MATCH</b> — BYPASS confronta il carattere, non il volume.</li>
               <li data-i18n="40"><b>DASH</b> — da incisivo a uniforme: una sola manopola scambia dinamica con un livello costante.</li>
               <li data-i18n="41"><b>UPWARD</b> — solleva le parti tenui: code, aria, dettagli.</li>
@@ -468,7 +468,7 @@
       </div>
 
       <div class="tabs right">
-        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">Limiter T8 <em>novità</em></b><small data-i18n="57">Il guadagno si muove solo allo zero</small></span></button>
+        <button class="tab glass" type="button" data-ch="t8" data-angle="60" aria-controls="p-t8"><span class="n">04</span><span class="tt"><b data-i18n="56">Limiter T10 <em>novità</em></b><small data-i18n="57">Basso pulito e compatto</small></span></button>
         <button class="tab glass" type="button" data-ch="cycles" data-angle="90" aria-controls="p-cycles"><span class="n">05</span><span class="tt"><b data-i18n="58">CYCLES / NOTE</b><small data-i18n="59">Attacco in cicli, release in battute</small></span></button>
         <button class="tab glass" type="button" data-ch="more" data-angle="120" aria-controls="p-more"><span class="n">06</span><span class="tt"><b data-i18n="60">E non è tutto</b><small data-i18n="61">Altri tredici strumenti all'interno</small></span></button>
       </div>
@@ -531,11 +531,11 @@
         <ul class="sale-tech">
           <li data-i18n="120"><b>Motore HOUZY</b> — comprime ogni tonalità da sola: nessun guadagno comune, nessun pumping</li>
           <li data-i18n="121"><b>Clipper ACR</b> — annulla i picchi invece di tagliarli, così il punch resta</li>
-          <li data-i18n="122"><b>Limiter T8</b> — muove il guadagno solo ai passaggi per lo zero: basso e kick mantengono la loro forma</li>
+          <li data-i18n="122"><b>Limiter T10</b> — un basso pulito e compatto: il basso a piena forza, senza scricchiolii</li>
           <li data-i18n="123"><b>CYCLES / NOTE</b> — attacco in cicli d'onda, release in frazioni di battuta</li>
         </ul>
         <div class="sale-keys"><a class="cta buy" href="https://acronawar.gumroad.com/l/houzy" target="_blank" rel="noopener" data-i18n="13">Acquista HOUZY</a><a class="pill" data-home="download.html" href="/it/download.html" data-i18n="117">Scarica gratis</a></div>
-        <p class="sale-note"><span data-i18n="66">Novità della versione 5: design Liquid Glass, cinque temi, quattro colori della sfera, il limiter T8 e un terzo di CPU in meno.</span> <span data-i18n="118">Pagamento sicuro tramite Gumroad.</span></p>
+        <p class="sale-note"><span data-i18n="66">Novità della versione 5: design Liquid Glass, cinque temi, quattro colori della sfera, i limiter T8, T9 e T10 e un terzo di CPU in meno.</span> <span data-i18n="118">Pagamento sicuro tramite Gumroad.</span></p>
       </div>
     </div>
   </section>
@@ -551,7 +551,7 @@
       </div>
       <div class="glass faq-list" data-reveal>
         <details><summary data-i18n="70">Quanto costa HOUZY?</summary><p data-i18n="71">$69, un solo pagamento: una licenza a vita per due computer. C'è una prova gratuita di 14 giorni, così puoi provarlo prima sui tuoi brani.</p></details>
-        <details><summary data-i18n="72">Qual è la differenza tra T6 e T8?</summary><p data-i18n="73">T6 è un limiter morbido a sei bande. T8 cambia il guadagno solo ai passaggi per lo zero dell'onda, così basso e kick vengono abbassati senza cambiare forma. Entrambi sono in HOUZY e scegli a orecchio.</p></details>
+        <details><summary data-i18n="72">Qual è la differenza tra T8, T9 e T10?</summary><p data-i18n="73">Tutti e tre tengono il basso e il corpo del kick. T8 cambia il guadagno solo ai passaggi per lo zero dell'onda, così ogni semionda mantiene la sua forma. T9 segue l'inviluppo del basso e rilascia con morbidezza le lunghe note di sub. T10, il default, dà un basso pulito e compatto: tutte le bande lavorano insieme, il kick resta un solo suono e il bilanciamento tonale non si sposta. Cambia mentre il brano suona e scegli a orecchio.</p></details>
         <details><summary data-i18n="74">Il mio audio lascia il mio computer?</summary><p data-i18n="75">Mai. Tutta l'elaborazione avviene sul tuo computer. Il plugin va online solo per controllare gli aggiornamenti (puoi disattivarlo) e per attivare la licenza. I dettagli sono nell'<a href="/privacy.html">Informativa sulla privacy</a>.</p></details>
         <details><summary data-i18n="76">Come funzionano i rimborsi?</summary><p data-i18n="77">Entro 14 giorni dall'acquisto. Prima rilascia l'attivazione nel plugin (finestra della licenza → DEACTIVATE). I tuoi diritti di legge come consumatore non sono pregiudicati. Vedi i <a href="/terms.html#refunds">Termini di vendita</a>.</p></details>
         <details><summary data-i18n="78">Posso usarlo su singole tracce, non solo sul master?</summary><p data-i18n="79">Sì, su qualsiasi traccia o bus. HOUZY analizza ogni tonalità separatamente, quindi il carico di CPU è più alto che con un compressore ordinario.</p></details>
