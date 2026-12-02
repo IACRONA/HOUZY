@@ -325,9 +325,9 @@
   // its default is drawn by pasting its own region from the other bake - the plugin's real look.
   // 2x of the 740 x 500 grid, WebP. The flipped bakes load only when a switch first leaves its default.
   // 24.10.2026: T8 is the plugin's default now, so the third bake is T6 (chrome_t6), and chrome_alt has NATURAL lit.
-  var BAKE = 2, ALT = new Image(), OS4 = new Image(), T6 = new Image(), CLEAN = new Image(), bakeDir = '/img/plugin/t0/';   // FLURIK by default (10.11.2026, as the plugin; was PULIK)
-  ALT.file = 'chrome_alt.webp'; OS4.file = 'chrome_os4.webp'; T6.file = 'chrome_t6.webp'; CLEAN.file = 'chrome_clean.webp';
-  var BAKE_V = '?v=20261116c';   // t0 = FLURIK (still frame of the plugin's live waves)
+  var BAKE = 2, ALT = new Image(), OS4 = new Image(), T8 = new Image(), T9 = new Image(), CLEAN = new Image(), bakeDir = '/img/plugin/t0/';   // FLURIK by default (10.11.2026, as the plugin; was PULIK)
+  ALT.file = 'chrome_alt.webp'; OS4.file = 'chrome_os4.webp'; T8.file = 'chrome_t8.webp'; T9.file = 'chrome_t9.webp'; CLEAN.file = 'chrome_clean.webp';   // 5.4: T8 | T9 | T10, T10 the default
+  var BAKE_V = '?v=20261202a';   // 5.4.0: T8 | T9 | T10, TRUE PEAK on, new engine   // t0 = FLURIK (still frame of the plugin's live waves)
   // was 20261109c - 5.2.0 panel: MIX & MASTER, T6 | T8, CLEAN L (chrome_clean), BEAT and 8x by default
   //   // the bakes change with the panel (HOUZY | HOUZY II, DELTA, CHARACTER gone: 02.11.2026; chrome_alt has HOUZY and DELTA lit)
   var LANGS = ['en', 'ru', 'es', 'pt'], LANG_IMG = {};
@@ -335,8 +335,8 @@
   if (LANGS.indexOf(demoLang) < 0) demoLang = 'en';
   window.houzyDemoLang = demoLang;
   LANGS.forEach(function (l) { var im = new Image(); im.file = 'lang_' + l + '.webp'; LANG_IMG[l] = im; });
-  var STATE = { allmix: 0, bypass: 0, gainmatch: 0, delta: 0, clipmode: 2, limmode: 3, relsmart: 0,
-                osfactor: 3, autogain: 1, relauto: 1, truepeak: 0, phasemode: 0, houzycore: 1 };
+  var STATE = { allmix: 0, bypass: 0, gainmatch: 0, delta: 0, clipmode: 2, limmode: 5, relsmart: 0,
+                osfactor: 3, autogain: 1, relauto: 1, truepeak: 1, phasemode: 0, houzycore: 1 };   // limmode 5 = T10, TP on (plugin 5.4)
   var DEF = JSON.parse(JSON.stringify(STATE));
   // GAIN MATCH starts OFF, as in the plugin (it was on in the demo, to compare at matched loudness; the visitor can switch it on)
   // layout.json (base 740 x 500)
@@ -374,7 +374,7 @@
     if (STATE.allmix !== DEF.allmix) paste(ALT, R.bands, 0);
     PATCHES.forEach(function (k) {
       if (STATE[k] === DEF[k]) return;
-      var img = k === 'osfactor' ? (STATE.osfactor === 2 ? OS4 : ALT) : k === 'limmode' && STATE.limmode === 1 ? T6
+      var img = k === 'osfactor' ? (STATE.osfactor === 2 ? OS4 : ALT) : k === 'limmode' ? (STATE.limmode === 3 ? T8 : T9)
               : k === 'phasemode' && STATE.phasemode === 2 ? CLEAN : ALT;
       paste(img, R[k], 3);
     });
@@ -396,7 +396,7 @@
     ['SQUISHY',  { amount: 30, ingain: 2, outgain: 0, clipshape: 0.43, dash: 82, atkcycles: 3.25, upcomp: 32, relsmart: 0, autogain: 1, mix: 100, houzycore: 1 }],
     ['DRUMUZI',  { amount: 96.9, ingain: 6, outgain: 0, clipshape: 0, dash: 0, atkcycles: 3.35, upcomp: 47, relsmart: 0, autogain: 0, mix: 50.1, houzycore: 0 }],
     ['DEFAULT',  { amount: 0, ingain: 0, outgain: 0, clipshape: 0, dash: 0, atkcycles: 2.95, upcomp: 0, relsmart: 0, autogain: 1, mix: 100, houzycore: 1,
-                   gainmatch: 0, delta: 0, clipmode: 2, limmode: 3, truepeak: 0, phasemode: 0 }]
+                   gainmatch: 0, delta: 0, clipmode: 2, limmode: 5, truepeak: 1, phasemode: 0 }]
   ];
   function applySettings(s, keepAuto) {
     all.forEach(function (c) { if (c.param && !c.off && s[c.param] != null) { c.v = s[c.param]; c.sent = c.v; if (window.houzyParam) window.houzyParam(c.param, c.v); } });
@@ -469,7 +469,7 @@
     var next = new Image();
     next.onload = function () {
       chromeImg.src = next.src; bakeDir = dir; liveBg(THEMES[i][1]);
-      [ALT, OS4, T6, CLEAN].concat(LANGS.map(function (l) { return LANG_IMG[l]; })).forEach(function (im) { if (im.getAttribute('src')) im.src = dir + im.file + BAKE_V; });   // reload only what was in use
+      [ALT, OS4, T8, T9, CLEAN].concat(LANGS.map(function (l) { return LANG_IMG[l]; })).forEach(function (im) { if (im.getAttribute('src')) im.src = dir + im.file + BAKE_V; });   // reload only what was in use
     };
     next.src = dir + 'chrome.webp' + BAKE_V;
   }
@@ -515,7 +515,7 @@
     if (inR(p, R.master)) { if (window.houzyMaster) window.houzyMaster(); return; }   // MIX & MASTER: a look at the window (houzy-live.js)
     if (inR(p, R.houzycore)) setState('houzycore', half(p, R.houzycore));
     if (inR(p, R.clipmode)) setState('clipmode', half(p, R.clipmode) ? 2 : 1);
-    if (inR(p, R.limmode)) setState('limmode', half(p, R.limmode) ? 3 : 1);   // T6 | T8 (SMART left the plugin 06.11.2026)
+    if (inR(p, R.limmode)) setState('limmode', 3 + Math.min(2, Math.floor((p[0] - R.limmode[0]) / (R.limmode[2] / 3))));   // T8 | T9 | T10 (plugin 5.4)
     if (inR(p, R.relsmart)) setState('relsmart', half(p, R.relsmart));
     if (inR(p, R.phase)) setState('phasemode', (STATE.phasemode + 1) % 3);   // one key: LINEAR -> NATURAL -> CLEAN L -> LINEAR
     if (inR(p, R.osfactor)) {       // 8x -> 16x -> 4x -> 8x; 32x and 64x are the full version
@@ -718,7 +718,7 @@
     // draw only when something moved: a value, hover or liquid tip still settling, new meter data or meters still
     // easing, a switch, the bypass veil, a bake that just loaded, a resize. At rest the panel costs nothing.
     var m = window.houzyMeters, sig = all.map(function (c) { return c.v; }).join() + JSON.stringify(STATE) + bypassOn + slot + uiOff +
-      chromeImg.src + (ALT.complete && ALT.naturalWidth) + (OS4.complete && OS4.naturalWidth) + (T6.complete && T6.naturalWidth) + cv.width;
+      chromeImg.src + (ALT.complete && ALT.naturalWidth) + (OS4.complete && OS4.naturalWidth) + (T8.complete && T8.naturalWidth) + (T9.complete && T9.naturalWidth) + cv.width;
     var settling = all.some(function (c) {
       return Math.abs(c.hover - (c === hovered || c === active ? 1 : 0)) > 0.002 || Math.abs(c.lag - prop(c)) > 0.0005;
     }) || meterState.some(function (st, i) {

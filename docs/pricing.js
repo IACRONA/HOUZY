@@ -9,8 +9,8 @@
   var T = ru ? {
     title: 'Выберите плагин', buy: 'Купить', best: 'Выгоднее всего',
     acr: ['ACR LIMITER', 'Лимитер для каждой дорожки и шины: громкость без смены тона.', ['Клиппер ACR — импульс вместо среза', 'Лимитер T8 / T9 — бас и бочка без хруста', 'TRUE PEAK по умолчанию', 'Лёгкий: на любое число дорожек']],
-    both: ['HOUZY + ACR LIMITER', 'HOUZY на мастер, ACR LIMITER на каждую дорожку и шину.', ['Ровная компрессия мастера', 'Громко — и без потери панча и тона', 'Громкость и потолок на любой дорожке', 'Дешевле, чем по отдельности']],
-    hz: ['HOUZY', 'Мастеринг-компрессор: плотный звук без смены тона микса.', ['Каждая частота сжимается отдельно — без пампинга', 'Панч и атака каждого удара остаются', 'Клиппер ACR и лимитеры T8 / T9 внутри', 'VST3, AU — Windows и macOS']],
+    both: ['HOUZY + ACR LIMITER', 'HOUZY на мастер, ACR LIMITER на каждую дорожку и шину.', ['Ровная компрессия мастера', 'Громко — и без потери панча и тона', 'Превосходное качество звука', 'Дешевле, чем по отдельности']],
+    hz: ['HOUZY', 'Мастеринг-компрессор: плотный звук без смены тона микса.', ['Новая технология компрессии', 'Тон каждого удара не изменяется', 'Встроенный ACR клиппер и лимитеры T8 / T9', 'Каждая частота сжимается отдельно']],
     fresh: 'Новый плагин · версия 1.0',
     sub: 'Подписка', life: 'Навсегда', mo: '/мес', subNote: 'Отмена в любой момент',
     subTrust: 'Все обновления · отмена в любой момент · 14 дней бесплатно · оплата через Gumroad',
@@ -45,7 +45,7 @@
   box.className = 'pm'; box.hidden = true; box.dataset.m = 's'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.title);
   box.innerHTML = '<div class="pm-back"></div><div class="pm-wrap"><button class="pm-x" type="button" aria-label="' + esc(T.close) + '">×</button>' +
     '<p class="pm-title">' + esc(T.title) + '</p>' +
-    '<div class="pm-mode" role="group"><button type="button" data-m="s" aria-pressed="true">' + esc(T.sub) + '</button><button type="button" data-m="l" aria-pressed="false">' + esc(T.life) + '</button></div>' +
+    '<div class="pm-mode" role="group"><i class="pm-drop" aria-hidden="true"></i><button type="button" data-m="s" aria-pressed="true">' + esc(T.sub) + '</button><button type="button" data-m="l" aria-pressed="false">' + esc(T.life) + '</button></div>' +
     '<div class="pm-grid">' + cards.map(function (c) {
       return '<article class="glass pm-card' + (c.best ? ' pm-best' : '') + '">' + (c.best ? '<span class="pm-badge">' + esc(T.best) + '</span>' : '') +
         '<h3>' + esc(c.t[0]) + '</h3><p class="pm-lead">' + esc(c.t[1]) + '</p>' +
@@ -55,15 +55,54 @@
         '<a class="cta pm-buy m-s" href="' + c.s.href + '" target="_blank" rel="noopener">' + esc(T.buy) + '</a>' +
         '<a class="cta pm-buy m-l" href="' + c.l.href + '" target="_blank" rel="noopener">' + esc(T.buy) + '</a></article>';
     }).join('') + '</div><p class="pm-trust"><span class="m-s">' + esc(T.subTrust) + '</span><span class="m-l">' + esc(T.trust) + '</span></p></div>';
+  // SWITCH = A COPY OF THE PLUGIN'S HOUZY | HOUZY II (user 01.12.2026; SegmentedSwitch in HouseComp Source/PluginEditor.h):
+  // two equal segments, the lit key is a drop of liquid glass drawn between two edges. On a change the edge on the side of
+  // travel eases fast (plugin: 0.30 per 60 Hz tick = tau 47 ms), the trailing one slowly (0.13 = tau 120 ms), so the key
+  // stretches like a drop pulled along glass and gathers on the new segment, no overshoot; stretched, it gets thinner
+  // across (height x (1 - 0.28 x stretch), stretch = width in segments - 1). Time based, so any frame rate moves the same.
+  var mode = box.querySelector('.pm-mode'), drop = mode.querySelector('.pm-drop');
+  var L = 0, R = 0, tL = 0, tR = 0, tTop = 0, tH = 0, run = false, tick = 0;
+  function place() { var b = mode.querySelector('[aria-pressed=true]'); tL = b.offsetLeft; tR = tL + b.offsetWidth; tTop = b.offsetTop; tH = b.offsetHeight; }
+  function draw() {
+    var w = R - L, seg = Math.max(1, tR - tL), st = Math.min(1, Math.max(0, w / seg - 1)), h = tH * (1 - 0.28 * st);
+    drop.style.width = w.toFixed(1) + 'px'; drop.style.height = h.toFixed(1) + 'px';
+    drop.style.transform = 'translate(' + L.toFixed(1) + 'px,' + (tTop + (tH - h) / 2).toFixed(1) + 'px)';
+  }
+  function frame(now) {
+    var dt = tick ? Math.min(0.25, (now - tick) / 1000) : 1 / 60; tick = now;   // a slow / background frame still moves its share
+    var kLead = 1 - Math.exp(-dt / 0.047), kTrail = 1 - Math.exp(-dt / 0.12);
+    L += (tL - L) * (tL < L ? kLead : kTrail);   // moving left: the left edge leads
+    R += (tR - R) * (tR > R ? kLead : kTrail);   // moving right: the right edge leads
+    draw();
+    if (Math.abs(R - tR) < 0.2 && Math.abs(L - tL) < 0.2) { R = tR; L = tL; draw(); run = false; tick = 0; return; }
+    requestAnimationFrame(frame);
+  }
+  function go(instant) {
+    place();
+    if (instant) { L = tL; R = tR; draw(); drop.classList.add('on'); }
+    else if (!run) { run = true; tick = 0; requestAnimationFrame(frame); }
+  }
   [].forEach.call(box.querySelectorAll('.pm-mode button'), function (b) {
     b.addEventListener('click', function () {
+      if (box.dataset.m === b.dataset.m) return;
       box.dataset.m = b.dataset.m;
       [].forEach.call(box.querySelectorAll('.pm-mode button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      go(false);
     });
   });
+  window.addEventListener('resize', function () { if (!box.hidden) go(true); });
+  // HOVER (user 01.12.2026): the card comes a little forward, smoothly, and settles back on leave - the site's own
+  // spring (site.js `spring`, the keys' hover). Motion's hover ignores touch, so phones never get a stuck zoom.
+  var Mo = window.Motion && window.Motion.animate && window.Motion.hover ? window.Motion : null;
+  var spring = { type: 'spring', stiffness: 260, damping: 24, mass: 0.9 };
+  if (Mo) Mo.hover(box.querySelectorAll('.pm-card'), function (el) {
+    Mo.animate(el, { scale: 1.035, y: -4 }, spring);
+    return function () { Mo.animate(el, { scale: 1, y: 0 }, spring); };
+  });
+  else box.classList.add('pm-css-hover');
   document.body.appendChild(box);
   var last = null;
-  function open(e) { e.preventDefault(); e.stopPropagation(); last = document.activeElement; box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); }); box.querySelector('.pm-x').focus(); document.documentElement.classList.add('pm-lock'); }
+  function open(e) { e.preventDefault(); e.stopPropagation(); last = document.activeElement; box.hidden = false; go(true); requestAnimationFrame(function () { box.classList.add('on'); }); box.querySelector('.pm-x').focus(); document.documentElement.classList.add('pm-lock'); }
   function close() { box.classList.remove('on'); document.documentElement.classList.remove('pm-lock'); setTimeout(function () { if (!box.classList.contains('on')) box.hidden = true; }, 420); if (last && last.focus) last.focus(); }
   keys.forEach(function (k) { k.addEventListener('click', open, true); });
   box.querySelector('.pm-back').addEventListener('click', close);

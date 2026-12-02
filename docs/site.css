@@ -1241,26 +1241,103 @@ html.pm-lock{overflow:hidden}
 .pm-title{margin-bottom:16px}
 .pm-mode{display:flex;width:fit-content;margin:0 auto 32px;padding:4px;gap:4px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);box-shadow:var(--rim)}
 .pm-mode button{min-width:136px;padding:8px 24px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:15px;font-variation-settings:'wght' 560;color:var(--sub);background:transparent;transition:background .25s,color .25s,box-shadow .25s}
-.pm-mode button[aria-pressed=true]{color:var(--ink);background:var(--glass-strong);box-shadow:var(--rim),var(--shadow)}
+.pm-mode button[aria-pressed=true]{color:var(--ink)}
+/* no Motion library on the page: the same hover by CSS (pricing.js adds .pm-css-hover) */
+@media (hover:hover){
+  .pm-css-hover .pm-card{transition:transform .5s var(--ease-out)}
+  .pm-css-hover .pm-card:hover{transform:translateY(-4px) scale(1.035)}
+}
 .pm-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;font:inherit;font-size:24px;line-height:1;color:var(--ink);
   background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);box-shadow:var(--rim)}
 .pm-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,auto);column-gap:24px}
 .pm-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding:24px;text-align:center}
 .pm-card h3{margin:0 0 8px;color:var(--ink);font-size:20px;font-variation-settings:'wght' 640;letter-spacing:.02em}
-.pm-lead{margin:0 0 8px;color:var(--sub);font-size:14px;line-height:1.5}
+.pm-lead{margin:0 0 16px;color:var(--sub);font-size:14px;line-height:1.5}
 .pm-price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0;color:var(--ink)}
-.pm-price s{color:var(--dim);font-size:18px}
+.pm-price s{color:var(--sub);font-size:20px;font-variation-settings:'wght' 560;text-decoration-thickness:2px;text-decoration-color:rgba(22,25,31,.55)}   /* 01.12.2026 user: the old price was unreadable on the thinner glass (--dim) */
 .pm-price b{font-size:40px;line-height:1.1;font-variation-settings:'wght' 680;letter-spacing:-.02em}
 .pm-off{padding:2px 8px;border-radius:999px;font-size:13px;font-variation-settings:'wght' 600;color:#5a3d1c;background:rgba(213,187,155,.55);box-shadow:inset 0 0 0 1px rgba(213,187,155,.9)}
 .pm-note{margin:4px 0 0;color:#8a5a26;font-size:13px;line-height:1.4;font-variation-settings:'wght' 560}
-.pm-card ul{list-style:none;margin:16px 0;display:grid;gap:4px;align-content:start;text-align:left;color:var(--text);font-size:14px;line-height:1.45}
+.pm-card ul{list-style:none;margin:24px 0;display:grid;gap:4px;align-content:start;text-align:left;color:var(--text);font-size:14px;line-height:1.45}
 .pm-card li{position:relative;padding-left:24px}
 .pm-card li::before{content:'';position:absolute;left:4px;top:.5em;width:10px;height:6px;border-left:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg)}
 .pm-buy{align-self:end;width:100%}
 .pm-best{box-shadow:var(--rim),var(--shadow),0 0 0 2px rgba(213,187,155,.95),0 0 32px -4px rgba(213,187,155,.7)}
 .pm-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:4px 16px;border-radius:999px;white-space:nowrap;font-size:13px;font-variation-settings:'wght' 600;
   color:#3d2a14;background:linear-gradient(180deg,#ead6bd,#d5bb9b);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 12px -4px rgba(120,80,30,.5)}
-.pm-trust{margin:16px auto 0;width:fit-content;max-width:100%;padding:8px 16px;border-radius:999px;background:var(--glass);box-shadow:var(--rim);color:var(--sub);font-size:13px;text-align:center}
+.pm-trust{margin:24px auto 0;width:fit-content;max-width:100%;padding:8px 16px;border-radius:999px;background:var(--glass);box-shadow:var(--rim);color:var(--sub);font-size:13px;text-align:center}
+
+/* SWITCH = the plugin's HOUZY | HOUZY II (user 01.12.2026, SegmentedSwitch in PluginEditor.h; motion in pricing.js):
+   two EQUAL segments; the lit key is a raised drop of liquid glass with a light turquoise tint, rim and bloom. */
+.pm-mode{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pm-mode button{position:relative;z-index:1;transition:background .25s,box-shadow .25s,color .25s}
+.pm-mode button[aria-pressed=false]:hover{background:rgba(141,222,235,.16);box-shadow:inset 0 0 0 1px rgba(31,111,125,.26)}
+.pm-drop{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s,box-shadow .3s;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(214,244,249,.62) 52%,rgba(150,214,226,.5));
+  -webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(141,222,235,.65),
+    0 0 0 1px rgba(31,111,125,.55),0 0 10px rgba(63,190,210,.22),0 6px 12px -6px rgba(20,60,70,.45)}
+.pm-drop::before{content:'';position:absolute;left:12%;right:12%;top:1px;height:48%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.pm-drop.on{opacity:1}
+.pm-mode:has(button[aria-pressed=true]:hover) .pm-drop{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(141,222,235,.65),
+    0 0 0 1px rgba(31,111,125,.62),0 0 16px rgba(63,190,210,.38),0 6px 12px -6px rgba(20,60,70,.45)}
+/* CARD GLASS AS THE REFERENCE (user 01.12.2026: "только стекло поменяй как на скрине"; page, colours, keys untouched):
+   clear glass - almost no film, a strong frost so what is behind shows only as soft light, a hairline edge brightest
+   top-left and bottom-right, a soft deep shadow. No gold ring round the bundle (user). */
+/* + the user's prompt (01.12.2026: "liquid glass, frosted glass with glossy highlights, neon deep purples and warm
+   oranges, subtle reflections and depth") - IN THE GLASS ONLY: a glossy highlight across the top, warm orange and
+   deep purple light caught in the film and the edge (as the reference's glass picks up the neon), depth from an
+   inner glow at the bottom rim. */
+.pm .pm-card{border-radius:28px;
+  background:
+    radial-gradient(120% 55% at 28% -8%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),
+    linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);
+  /* no orange / purple wash in the film: over the grey page it read as beige (user: "почему он березовый?") -
+     the neon stays only in the hairline edge */
+  --pm-sh:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -30px 50px -38px rgba(255,255,255,.5),
+    inset 0 0 50px rgba(255,255,255,.05),0 30px 60px -28px rgba(20,24,36,.5);
+  box-shadow:var(--pm-sh)}
+.pm .pm-card::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1px;pointer-events:none;   /* the glass edge, catching the neon */
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.4) 30%,rgba(255,255,255,.16) 60%,rgba(255,255,255,.7));   /* white only: the orange / purple read as an orange rim (user 01.12.2026) */
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0)}
+.pm .pm-best{box-shadow:var(--pm-sh)}
+/* the same clear glass on "Choose your plugin" and the Subscription | Lifetime well (user 01.12.2026) */
+.pm .pm-title,.pm .pm-mode{
+  background:radial-gradient(120% 90% at 28% -20%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 18px -14px rgba(255,255,255,.5),0 14px 30px -18px rgba(20,24,36,.45)}
+.pm .pm-title::before,.pm .pm-mode::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.4) 30%,rgba(255,255,255,.16) 60%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0)}
+.pm .pm-title{position:relative}
+/* OPENING WITHOUT THE COLOUR JUMP (user 01.12.2026: "сначала серые, потом берёзовые"). The window faded in as one
+   (.pm-wrap opacity 0 -> 1): while an ancestor is below opacity 1 the browser cuts the glass off from the page behind
+   (it becomes the "backdrop root"), so the cards showed flat grey and snapped to the real frosted colour at the end.
+   Now .pm-wrap only grows (transform keeps the backdrop), and each glass piece fades by itself. */
+.pm .pm-wrap,.pm.on .pm-wrap{opacity:1}
+.pm .pm-wrap{transition:transform .55s cubic-bezier(.32,.72,0,1)}
+.pm .pm-title,.pm .pm-mode,.pm .pm-card,.pm .pm-trust,.pm .pm-x{opacity:0;transition:opacity .35s ease-out}
+.pm.on .pm-title,.pm.on .pm-mode,.pm.on .pm-card,.pm.on .pm-trust,.pm.on .pm-x{opacity:1;transition-delay:.18s}
+/* white type on the title and the switch too (user 01.12.2026), the same faint shadow as the cards. The lit drop was
+   near-white - white on it could not read, so its glass is a clear turquoise now (same rim and bloom). */
+.pm .pm-title,.pm .pm-mode button,.pm .pm-mode button[aria-pressed=true]{color:#fff;text-shadow:0 1px 3px rgba(10,12,18,.34)}
+.pm .pm-mode button[aria-pressed=false]{color:rgba(255,255,255,.78)}
+.pm .pm-mode button[aria-pressed=false]:hover{color:#fff}
+.pm .pm-drop{background:linear-gradient(180deg,rgba(150,225,236,.5),rgba(56,160,180,.42))}
+.pm .pm-drop::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+/* WHITE TYPE in the cards (user 01.12.2026: "сделай белый"). The clear glass shows the light page, so white alone is
+   ~2:1 - a soft dark shadow under every letter carries it (the glass itself keeps its colour). */
+.pm .pm-card h3,.pm .pm-price,.pm .pm-lead,.pm .pm-card ul,.pm .pm-price small,.pm .pm-note{color:#fff;
+  text-shadow:0 1px 3px rgba(10,12,18,.34)}   /* a light, barely visible shadow (user 01.12.2026) */
+.pm .pm-lead,.pm .pm-card ul{color:rgba(255,255,255,.94)}
+.pm .pm-price s{color:rgba(255,255,255,.85);text-decoration-color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(10,12,18,.34)}
+.pm .pm-card li::before{border-color:#fff;filter:drop-shadow(0 1px 2px rgba(10,12,18,.34))}
+/* "Best value" badge: birch instead of the orange-beige (user 01.12.2026) - birch-bark white with a cool grey shade */
+.pm .pm-badge{color:#2f3136;background:linear-gradient(180deg,#f7f6f2,#e3e1da);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(60,62,66,.12),0 4px 12px -4px rgba(30,34,50,.35)}
+.pm .pm-off{color:#2f3136;text-shadow:none;background:linear-gradient(180deg,#f7f6f2,#e3e1da);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(60,62,66,.12)}   /* the −% chip: birch too (user) */
 @media (max-width:860px){
   .pm{align-items:flex-start}
   .pm-grid{grid-template-columns:1fr;grid-template-rows:none;row-gap:32px;max-width:440px;margin:0 auto}
@@ -1270,3 +1347,7 @@ html.pm-lock{overflow:hidden}
   .pm-trust{border-radius:18px}
 }
 /* "reduce motion" is NOT honoured here on purpose: the user's own Windows has it on and he asked for exactly this growth */
+
+/* 02.12.2026: the measured T10 vs Pro-L 2 chart (acr-limiter/why) - keeps its labels readable on a phone, scrolls sideways */
+.cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.cmp-chart{display:block;min-width:560px;width:100%;height:auto}

@@ -1,7 +1,7 @@
 // ACR LIMITER live demo, audio thread (19.11.2026, HOUZY's houzy-worklet.js): acr-engine.wasm (ACR LIMITER tools/build-web.sh)
 // runs every 128-sample render quantum. The page hands the .wasm bytes in (a worklet cannot fetch)
 // and sends knob values over the port; "locked" comes back for full-version-only settings.
-import AcrEngine from './acr-engine.js?v=20261119a';
+import AcrEngine from './acr-engine.js?v=20261202a';
 
 // The audio thread has no `performance`; JUCE's clock (emscripten_get_now) reads it. The audio clock will do.
 globalThis.performance ??= { now: () => currentTime * 1000 };
@@ -51,7 +51,7 @@ class HouzyProcessor extends AudioWorkletProcessor {
     // meters + GR graph for the panel, ~30 times a second (houzy_meters: 4 + 5 x 180 floats)
     if (++this.tick % Math.max(1, Math.round(sampleRate / 128 / 30)) === 0) {
       const p = this.M._houzy_meters() >> 2;
-      this.port.postMessage({ type: 'meters', m: H.slice(p, p + 5 + 3 * 560) });   // acr_web.cpp houzy_meters
+      this.port.postMessage({ type: 'meters', m: H.slice(p, p + 5 + 3 * 560 + 2) });   // acr_web.cpp houzy_meters (+ L / R bars, 02.12.2026)
     }
     return true;
   }

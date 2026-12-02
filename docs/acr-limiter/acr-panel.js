@@ -6,7 +6,10 @@
 (function () {
   var panel = document.getElementById('panel');
   if (!panel) return;
-  var BASE = '/acr-limiter/panel/', V = '?v=20261119e';
+  var BASE = '/acr-limiter/panel/', V = '?v=20261202a';
+  // AMOUNT 0…30 dB (plugin 1.2.0): 0…18 on the first 80 % of the knob's travel, 18…30 on the rest (kAmountBaseFrac)
+  var toProp = function (db) { return db <= 18 ? db / 18 * 0.8 : 0.8 + (Math.min(30, db) - 18) / 12 * 0.2; };
+  var fromProp = function (p) { return p <= 0.8 ? p / 0.8 * 18 : 18 + (p - 0.8) / 0.2 * 12; };
   var lang = (document.documentElement.lang || 'en').slice(0, 2) === 'ru' ? 'ru' : 'en';
   var GW = 740, GH = 500;
   var RANGE = 36, GRBAR = 24;   // kRangeDb, kGrBarDb
@@ -35,6 +38,8 @@
     // layer order as the plugin paints: the graph (content) under the "+X dB" pill, the controls, the sphere and the arc
     var gcv = place(document.createElement('canvas'), [0, 0, GW, GH]); gcv.style.pointerEvents = 'none';
     var gctx = gcv.getContext('2d');
+    // 02.12.2026: what the plugin draws OVER the curves (the recessed screen's shadow and rim, legend, dB scale), baked alone
+    var gtop = pic(L.graph); gtop.src = BASE + 'graph_top.webp' + V; gtop.style.pointerEvents = 'none';
     var pill = place(document.createElement('div'), L.readout);   // the pill itself, cut from the baked panel
     var pillBg = function () {
       pill.style.background = 'url(' + chromeUrl() + ') ' + (L.readout[0] / (GW - L.readout[2]) * 100) + '% ' +
@@ -44,13 +49,13 @@
     pill.style.borderRadius = (11 / L.readout[2] * 100) + '% / ' + (11 / L.readout[3] * 100) + '%';
 
     // ---- state, as the plugin's defaults (a fresh window) ----
-    var P = { amount: 0, acr: 1, truepeak: 1, bypass: 0, limmode: 1, phasemode: 0, osfactor: 1, ceiling: -0.1, character: 0, output: 0 };
+    var P = { amount: 0, acr: 1, truepeak: 1, bypass: 0, limmode: 2, phasemode: 0, osfactor: 1, ceiling: -0.1, character: 0, output: 0 };   // limmode 2 = T10
     var dirty = true;
     var set = function (id, v) { P[id] = v; if (window.houzyParam) window.houzyParam(id, v); dirty = true; show(); };
 
     // ---- switches: one picture per state ----
     var sw = {
-      lim: { id: 'limmode', n: 2 }, acr: { id: 'acr', n: 2 }, tp: { id: 'truepeak', n: 2 },
+      lim: { id: 'limmode', n: 3 }, acr: { id: 'acr', n: 2 }, tp: { id: 'truepeak', n: 2 },   // T8 | T9 | T10
       bypass: { id: 'bypass', n: 2 }, phase: { id: 'phasemode', n: 3 }, os: { id: 'osfactor', n: 5 }
     };
     // the header keys are baked per theme (with their background), T8 | T9 alone on transparency (over the graph)
@@ -123,8 +128,10 @@
     var f1 = function (v) { var s = v.toFixed(1); return s === '-0.0' ? '0.0' : s; };
 
     // ---- meters, as the plugin's timerCallback ----
-    var N = L.hist, hin = new Float32Array(N), hout = new Float32Array(N), hgr = new Float32Array(N).fill(1), hw = 0, seen = -1, lastM = null;
-    var grShown = 0, grMax = 0, outPeak = -100, lm = -100, ls = -100, li = -100;
+    // the history is kept by ABSOLUTE point number (k % N), so the graph can slide by time (SMOOTH SCROLL, 02.12.2026)
+    var N = L.hist, hin = new Float32Array(N), hout = new Float32Array(N), hgr = new Float32Array(N).fill(1), seen = -1, lastM = null;
+    var grShown = 0, grMax = 0, outPeak = -100, lm = -100, ls = -100, li = -100, barLt = -100, barRt = -100, barLs = -100, barRs = -100;
+    var showPos = -1, showMs = 0;   // the (fractional) newest point drawn: 10 ms a point, 3 points behind the newest
     var db = function (lin, floor) { return lin > 0 ? Math.max(floor, 20 * Math.log10(lin)) : floor; };
     function meters(m) {
       if (!m || m === lastM) return;
@@ -133,13 +140,14 @@
       if (seen < 0 || total < seen) seen = Math.max(0, total - N);
       for (var t = seen; t < total; t++) {
         var at = 5 + 3 * (t % N);
-        hin[hw] = m[at]; hout[hw] = m[at + 1]; hgr[hw] = m[at + 2]; hw = (hw + 1) % N;
+        hin[t % N] = m[at]; hout[t % N] = m[at + 1]; hgr[t % N] = m[at + 2];
         outPeak = Math.max(outPeak, db(m[at + 1], -100));
         grMax = Math.min(grMax, db(Math.max(m[at + 2], 1e-6), -60));
       }
       seen = total;
       var g = m[0]; grShown = g < grShown ? g : grShown + (g - grShown) * 0.25;
       lm = m[1]; ls = m[2]; li = m[3];
+      if (m.length > 5 + 3 * N + 1) { barLt = m[5 + 3 * N]; barRt = m[5 + 3 * N + 1]; }   // the L / R bars (engine 1.2.0)
       dirty = true;
     }
 
@@ -155,33 +163,40 @@
       gctx.setTransform(w / GW, 0, 0, h / GH, 0, 0);
       gctx.clearRect(0, 0, GW, GH);
       var top = ctx; ctx = gctx;   // the graph goes to the bottom canvas
-      // graph (paintGraph): input, output, gain reduction, the ceiling; under the layout-B glass panels the plugin
-      // lays black 18 % + white 6 % over the curves - here the curves are drawn there at 76 %
+      // graph (paintGraph, plugin 1.2.0): the dark screen and its grid are in the chrome, its shadow / rim / legend / dB
+      // scale are graph_top above this canvas. Input, output, gain reduction, the ceiling - smooth curves (quadratic through
+      // the midpoints) sliding by time. Under the layout-B glass the plugin lays black 51 % + white 6 % over the curves -
+      // here the curves are drawn there at 49 %.
       var a = L.graph, yOf = function (d) { return a[1] + a[3] * Math.min(1, Math.max(0, -d / RANGE)); };
+      var step = a[2] / (N - 1), pos = showPos >= 0 ? showPos : seen - 1, newest = Math.floor(pos);
+      var k0 = Math.max(newest - (N - 8), seen - N + 1, 0), k1 = Math.min(newest + 1, seen - 1), xs = [], kk;
+      for (kk = k0; kk <= k1; kk++) xs.push(a[0] + a[2] - (pos - kk) * step);
+      var lvl = function (v) { return db(v, -RANGE - 1); }, gain = function (v) { return db(Math.max(v, 1e-6), -200); };
+      var curve = function (arr, val, base) {   // base: a filled shape closed to that y; undefined: the line alone
+        var n = xs.length; if (n < 2) return false;
+        var y = function (j) { return yOf(val(arr[(k0 + j) % N])); };
+        ctx.beginPath();
+        if (base !== undefined) { ctx.moveTo(xs[0], base); ctx.lineTo(xs[0], y(0)); } else ctx.moveTo(xs[0], y(0));
+        for (var j = 1; j < n; j++) { var px = xs[j - 1], py = y(j - 1); ctx.quadraticCurveTo(px, py, (px + xs[j]) / 2, (py + y(j)) / 2); }
+        ctx.lineTo(xs[n - 1], y(n - 1));
+        if (base !== undefined) { ctx.lineTo(xs[n - 1], base); ctx.closePath(); }
+        return true;
+      };
       for (var pass = 0; pass < 2; pass++) {
       ctx.save(); rr(a[0], a[1], a[2], a[3], 6); ctx.clip();
       ctx.beginPath(); ctx.rect(0, 0, GW, GH);
       [L.panelL, L.panelR].forEach(function (q) { if (ctx.roundRect) ctx.roundRect(q[0], q[1], q[2], q[3], 6); else ctx.rect(q[0], q[1], q[2], q[3]); });
       if (pass === 0) ctx.clip('evenodd');
-      else { ctx.beginPath(); [L.panelL, L.panelR].forEach(function (q) { if (ctx.roundRect) ctx.roundRect(q[0], q[1], q[2], q[3], 6); else ctx.rect(q[0], q[1], q[2], q[3]); }); ctx.clip(); ctx.globalAlpha = 0.76; }
-      var step = a[2] / (N - 1), i, k, x;
-      var path = function (arr, base, val) {
-        ctx.beginPath(); ctx.moveTo(a[0], base);
-        for (i = 0; i < N; i++) { k = (hw + i) % N; ctx.lineTo(a[0] + step * i, yOf(val(arr[k]))); }
-        ctx.lineTo(a[0] + a[2], base); ctx.closePath();
-      };
-      var line = function (arr, val) {
-        ctx.beginPath();
-        for (i = 0; i < N; i++) { k = (hw + i) % N; x = a[0] + step * i; if (i) ctx.lineTo(x, yOf(val(arr[k]))); else ctx.moveTo(x, yOf(val(arr[k]))); }
-      };
-      var lvl = function (v) { return db(v, -RANGE - 1); }, gain = function (v) { return db(Math.max(v, 1e-6), -200); };
-      path(hin, a[1] + a[3], lvl); ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.fill();
+      else { ctx.beginPath(); [L.panelL, L.panelR].forEach(function (q) { if (ctx.roundRect) ctx.roundRect(q[0], q[1], q[2], q[3], 6); else ctx.rect(q[0], q[1], q[2], q[3]); }); ctx.clip(); ctx.globalAlpha = 0.49; }
+      if (curve(hin, lvl, a[1] + a[3])) { ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.fill(); }
       var og = ctx.createLinearGradient(0, a[1], 0, a[1] + a[3]); og.addColorStop(0, rgba(C.cyan, 0.5)); og.addColorStop(1, rgba(C.cyan, 0.18));
-      path(hout, a[1] + a[3], lvl); ctx.fillStyle = og; ctx.fill();
-      line(hout, lvl); ctx.strokeStyle = rgba(C.cyan, 0.85); ctx.lineWidth = 1; ctx.stroke();
+      if (curve(hout, lvl, a[1] + a[3])) { ctx.fillStyle = og; ctx.fill(); }
+      if (curve(hout, lvl)) { ctx.strokeStyle = rgba(C.cyan, 0.95); ctx.lineWidth = 1.4; ctx.stroke(); }
       var gg = ctx.createLinearGradient(0, a[1], 0, a[1] + a[3] * 0.3); gg.addColorStop(0, rgba(C.orange, 0.65)); gg.addColorStop(1, rgba(C.orange, 0.3));
-      path(hgr, a[1], gain); ctx.fillStyle = gg; ctx.fill();
-      line(hgr, gain); ctx.strokeStyle = rgba(C.orangeHi, 0.95); ctx.lineWidth = 1.2; ctx.stroke();
+      if (curve(hgr, gain, a[1])) { ctx.fillStyle = gg; ctx.fill(); }
+      ctx.save(); ctx.beginPath(); ctx.rect(a[0], a[1] + 2, a[2], a[3] - 2); ctx.clip();   // no reduction - no line on the top edge
+      if (curve(hgr, gain)) { ctx.strokeStyle = rgba(C.orangeHi, 0.95); ctx.lineWidth = 1.2; ctx.stroke(); }
+      ctx.restore();
       var cy = yOf(P.ceiling) + 0.5;
       ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(a[0], cy); ctx.lineTo(a[0] + a[2], cy); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
       text('dim', 'CEILING ' + f1(P.ceiling) + ' dBTP', [a[0] + 8, cy + 4, 160, 10], 'l');
@@ -200,7 +215,10 @@
         ctx.fillStyle = gr; rr(b[0], fy, b[2], fh, 4); ctx.fill();
       };
       bar(L.barL, -grShown / GRBAR, true, C.orange);
-      bar(L.barR, 1 - Math.min(1, Math.max(0, -lm / RANGE)), false, C.cyan);
+      // LUFS: two bars, L and R, 14 + 2 + 14 in the 30 px column (plugin 1.2.0), gliding in frame()
+      var b = L.barR, lu = function (v) { return 1 - Math.min(1, Math.max(0, -v / RANGE)); };
+      bar([b[0], b[1], 14, b[3]], lu(barLs), false, C.cyan);
+      bar([b[0] + 16, b[1], 14, b[3]], lu(barRs), false, C.cyan);
       // layout B values (paintPanels) and the AMOUNT readout
       text('cap', f1(P.ceiling) + ' dB', L.valCeil, 'r');
       text('cap', String(Math.round(P.character)), L.valChar, 'r');
@@ -212,7 +230,7 @@
     var amtPrev = -1, vYaw = 0, last = 0;
     function frame(now) {
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
-      var amt = P.amount / 18;
+      var amt = toProp(P.amount);
       if (amtPrev >= 0) vYaw = Math.max(-12, Math.min(12, vYaw + (amt - amtPrev) * 40));
       amtPrev = amt;
       if (orb && orb.st && uiOff) { orb.st.speed = 0; vYaw = 0; }
@@ -222,9 +240,20 @@
         orb.st.amp = 1.6 * (0.70 + 0.50 * amt) * (1 + 0.30 * comp);
         orb.st.speed = 0.8 + 0.8 * amt; orb.st.spin = 0;
       }
-      var target = P.amount / 18;
+      var target = toProp(P.amount);
       if (shown !== target) { shown += (target - shown) * (1 - Math.exp(-dt * 1000 / 67.1)); if (Math.abs(target - shown) < 0.0005) shown = target; arcAt(shown); }
       meters(window.houzyMeters);
+      if (seen > 0) {   // SMOOTH SCROLL as the plugin: by the clock, 3 points behind the newest, leaning gently toward it
+        var tgt = seen - 1 - 3, before = showPos;
+        if (showPos < 0 || Math.abs(tgt - showPos) > 30) showPos = tgt;
+        else showPos = Math.min(seen - 1, showPos + (showMs ? (now - showMs) / 10 : 0) + (tgt - showPos) * 0.05);
+        if (showPos !== before) dirty = true;
+      }
+      showMs = now;
+      var glide = function (v, t) { return (t < -99 || v < -99) ? t : v + (t - v) * 0.35; };
+      var nl = glide(barLs, barLt), nr = glide(barRs, barRt);
+      if (Math.abs(nl - barLs) > 0.01 || Math.abs(nr - barRs) > 0.01) dirty = true;
+      barLs = nl; barRs = nr;
       if (dirty) { dirty = false; draw(); }
       requestAnimationFrame(frame);
     }
@@ -284,7 +313,7 @@
         var hit = null;
         Object.keys(sl).forEach(function (k) { if (inR(p, L[k])) hit = k; });
         if (hit) { drag = { kind: 'slider', k: hit }; slide(hit, p); }
-        else if (inR(p, L.lim)) set('limmode', p[0] < L.lim[0] + L.lim[2] / 2 ? 0 : 1);
+        else if (inR(p, L.lim)) set('limmode', Math.min(2, Math.floor((p[0] - L.lim[0]) / (L.lim[2] / 3))));   // T8 | T9 | T10
         else if (inR(p, L.acr)) set('acr', P.acr ? 0 : 1);
         else if (inR(p, L.tp)) set('truepeak', P.truepeak ? 0 : 1);
         else if (inR(p, L.bypass)) { if (window.houzyBypass) window.houzyBypass(); else set('bypass', P.bypass ? 0 : 1); }
@@ -308,9 +337,9 @@
       if (drag.kind === 'amount') {
         var fine = e.ctrlKey || e.shiftKey || e.metaKey;
         var speed = (fine ? 1 / 1200 : 1.13 / 1200) * 0.65;   // SphereKnob::mouseDrag, per point of the 740 grid
-        var prop = Math.min(1, Math.max(0, P.amount / 18 - (p[1] - drag.y) * speed));
+        var prop = Math.min(1, Math.max(0, toProp(P.amount) - (p[1] - drag.y) * speed));
         drag.y = p[1];
-        set('amount', Math.round(prop * 1800) / 100);
+        set('amount', Math.round(fromProp(prop) * 100) / 100);
       } else slide(drag.k, p);
     });
     var end = function () { drag = null; };
