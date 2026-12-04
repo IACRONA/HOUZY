@@ -1166,6 +1166,7 @@ html:lang(th) h1,html:lang(th) h2,html:lang(th) h3,html:lang(th) .kicker{letter-
 .why-shot{margin:0 auto clamp(18px,2.4vw,28px);max-width:980px}
 .why-shot{width:min(980px,100%)}   /* in the video-stage glass frame, as Why HOUZY's video */
 .why-shot .why-duo-shot{display:block}
+.why-shot.mm-btn{width:min(350px,100%);margin:clamp(18px,2.4vw,28px) auto}   /* MIX & MASTER button crop on both Why pages, native 330 px wide (04.12.2026) */
 .pcard img{display:block;width:100%;height:auto;aspect-ratio:1640/1000;object-fit:cover;border-radius:calc(var(--radius) - 10px);margin-bottom:10px;box-shadow:0 14px 34px rgba(30,34,50,.22)}   /* the product pictures on the Products plates (19.11.2026) */
 .pcard{justify-content:flex-start;padding:18px 18px 30px}
 .products-head{width:fit-content;margin:0 auto 28px;padding:14px 40px;border-radius:999px}   /* the Products heading on Liquid Glass (19.11.2026) */
