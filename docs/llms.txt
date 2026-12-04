@@ -5,7 +5,7 @@
 ## Facts (updated 2026-11-12)
 
 - Product: HOUZY, version 5.3.1 for Windows and macOS (first release 5.0.0 on 17 October 2026).
-- Type: mastering compressor audio plugin with a clipper (ACR) and a limiter (T8) built in.
+- Type: mastering compressor audio plugin with a clipper (ACR) and a limiter (T10) built in.
 - Formats: VST3 on Windows; VST3 and AU on macOS (Universal: Apple Silicon and Intel).
 - Hosts: any DAW that loads VST3 or AU: Ableton Live, FL Studio, Cubase, Reaper, Bitwig, Logic Pro, GarageBand and others.
 - Price: $69, one payment, a lifetime licence for two computers. Sold on Gumroad.
@@ -24,7 +24,7 @@
 
 - HOUZY engine: every tone gets its own envelope; there is no shared gain, so the mix cannot pump.
 - ACR clipper: cancels short peaks with a short pulse aimed under the kick instead of slicing the waveform.
-- T8 limiter: changes gain only at zero crossings of the wave, so bass and kick are lowered without changing their shape. T6, a smooth six-band limiter, is also included.
+- T10 limiter (default): a clean, solid low end. The bass hits at full strength with no crunch, all bands work together, so the kick holds as one sound and the tonal balance doesn't drift. T8 and T9 are on the same switch.
 - CYCLES / NOTE: attack is set in wave cycles of each tone, release in fractions of a bar (or milliseconds, with AUTO).
 
 ## Pages
@@ -64,7 +64,7 @@ Every page above also exists in Russian, Spanish, Brazilian Portuguese, French, 
 - Page: https://acronaaudio.shop/acr-limiter/ · Why ACR LIMITER: https://acronaaudio.shop/acr-limiter/why/ · Download: https://acronaaudio.shop/acr-limiter/download/
 - Version 1.0.0. Formats: VST3 on Windows 10/11 (64-bit); VST3 and AU on macOS 10.15+ (Apple Silicon & Intel). Free 14-day trial: https://acronawar.gumroad.com/l/acr-trialandupdate · Buy: https://acronawar.gumroad.com/l/acr-limiter
 - ACR clipper: subtracts a short pulse at the peak instead of slicing it, so the distortion sits at the top where the hats mask it (0.5 to 2 dB, growing with AMOUNT).
-- T8 limiter: changes gain only where the wave crosses zero, so each half-wave of the kick and bass keeps its shape. T9: follows the envelope of the bass, smooth on long sub notes (default). One switch, 10 ms crossfade.
+- T8 limiter: changes gain only where the wave crosses zero, so each half-wave of the kick and bass keeps its shape. T9: follows the envelope of the bass, smooth on long sub notes. T10 (default): T9 made for kick and bass, the low end reaches the ceiling without the clipper and all bands move together. One switch, 10 ms crossfade.
 - Six linear-phase bands: a bass peak does not duck the highs. TRUE PEAK on by default. CEILING (-12 to 0 dB), CHARACTER (saturation), OUTPUT, oversampling 4x to 64x, phase LINEAR / NATURAL / CLEAN L.
 - Latency about 0.1 s, reported to the DAW. Works with HOUZY: HOUZY first for even compression, ACR LIMITER last for loudness and the ceiling.
 - Free online demo with the real engine: https://acronaaudio.shop/acr-limiter/#plugin

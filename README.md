@@ -10,7 +10,7 @@
 
 Four original technologies: **HOUZY** — compresses every tone on its own, with no shared gain and no pumping,
 **ACR** — a clipper that cancels peaks instead of slicing them, so the punch stays,
-**T8** — a limiter that moves gain only at zero crossings, so the bass and kick keep their shape,
+**T10** — a limiter that keeps the low end clean and solid: the bass at full strength, no crunch,
 **CYCLES / NOTE** — attack in wave cycles, release in fractions of a bar.
 
 [![Version](https://img.shields.io/badge/version-5.2.0-8dcad4?style=flat-square)]()
@@ -252,8 +252,8 @@ position of the switch.
 - **AUTO GAIN** (on by default) — measures how much the compression took and gives back
   exactly that, so the output stays as loud as the input. Switch it off and nothing is
   added back: you set the level with INPUT
-- **Spectral limiter** — T6 (6 bands) or T8 (half-wave, the default), so a peak in the bass
-  does not duck the highs. In 5.3 a third one joins: **T9**
+- **Spectral limiter** — T8, T9 or **T10** (the default), so a peak in the bass
+  does not duck the highs
 - **Phase** — LINEAR, NATURAL or **CLEAN L** (the clarity of LINEAR with a more distinct kick)
 - **MIX & MASTER** — a catalogue of mixing and mastering engineers with their tracks and a
   live chat, inside the plugin

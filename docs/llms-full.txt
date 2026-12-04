@@ -280,7 +280,7 @@ Updated 2 November 2026
 
 | iZotope Ozone | All-in-one mastering suite with dynamics modules | A complete mastering chain in one plugin |
 
-| HOUZY | Per-tone mastering compressor with the ACR clipper and the T8 limiter | Any style of music: even compression without pumping |
+| HOUZY | Per-tone mastering compressor with the ACR clipper and the T10 limiter | Any style of music: even compression without pumping |
 
 Descriptions are short summaries from the vendors and from published reviews; check each vendor's site for current features and prices.
 
@@ -304,7 +304,7 @@ One that compresses evenly without pumping on a hard kick or a loud bass. HOUZY 
 
 ### Do I need both a compressor and a limiter for mastering?
 
-Usually yes: the compressor evens out the dynamics and the limiter holds the ceiling. HOUZY includes the ACR clipper and the T8 limiter, so one plugin covers both.
+Usually yes: the compressor evens out the dynamics and the limiter holds the ceiling. HOUZY includes the ACR clipper and the T10 limiter, so one plugin covers both.
 
 Try it in your browserDownload — 14-day trial
 

@@ -8,18 +8,18 @@
   var ru = (document.documentElement.lang || '').slice(0, 2) === 'ru';
   var T = ru ? {
     title: 'Выберите плагин', buy: 'Купить', best: 'Выгоднее всего',
-    acr: ['ACR LIMITER', 'Лимитер для каждой дорожки и шины: громкость без смены тона.', ['Клиппер ACR — импульс вместо среза', 'Лимитер T8 / T9 — бас и бочка без хруста', 'TRUE PEAK по умолчанию', 'Лёгкий: на любое число дорожек']],
+    acr: ['ACR LIMITER', 'Лимитер для каждой дорожки и шины: громкость без смены тона.', ['Клиппер ACR — импульс вместо среза', 'Лимитер T10 — бас и бочка без хруста', 'TRUE PEAK по умолчанию', 'Лёгкий: на любое число дорожек']],
     both: ['HOUZY + ACR LIMITER', 'HOUZY на мастер, ACR LIMITER на каждую дорожку и шину.', ['Ровная компрессия мастера', 'Громко — и без потери панча и тона', 'Превосходное качество звука', 'Дешевле, чем по отдельности']],
-    hz: ['HOUZY', 'Мастеринг-компрессор: плотный звук без смены тона микса.', ['Новая технология компрессии', 'Тон каждого удара не изменяется', 'Встроенный ACR клиппер и лимитеры T8 / T9', 'Каждая частота сжимается отдельно']],
+    hz: ['HOUZY', 'Мастеринг-компрессор: плотный звук без смены тона микса.', ['Новая технология компрессии', 'Тон каждого удара не изменяется', 'Встроенный ACR клиппер и лимитер T10', 'Каждая частота сжимается отдельно']],
     fresh: 'Новый плагин · версия 1.0',
     sub: 'Подписка', life: 'Навсегда', mo: '/мес', subNote: 'Отмена в любой момент',
     subTrust: 'Все обновления · отмена в любой момент · 14 дней бесплатно · оплата через Gumroad',
     trust: 'Лицензия навсегда на 2 компьютера · 14 дней бесплатно · возврат 14 дней · оплата через Gumroad', close: 'Закрыть'
   } : {
     title: 'Choose your plugin', buy: 'Buy', best: 'Best value',
-    acr: ['ACR LIMITER', 'A limiter for every track and bus: loudness that keeps the tone.', ['ACR clipper: a pulse instead of a slice', 'T8 / T9 limiter: bass and kick without grit', 'TRUE PEAK on by default', 'Light on CPU: use it on any number of tracks']],
+    acr: ['ACR LIMITER', 'A limiter for every track and bus: loudness that keeps the tone.', ['ACR clipper: a pulse instead of a slice', 'T10 limiter: bass and kick without grit', 'TRUE PEAK on by default', 'Light on CPU: use it on any number of tracks']],
     both: ['HOUZY + ACR LIMITER', 'HOUZY for the master, ACR LIMITER for every track and bus.', ['Even compression on the master', 'Loud, without losing punch or tone', 'Loudness and ceiling on any track', 'Costs less than buying them separately']],
-    hz: ['HOUZY', 'Mastering compressor: a dense sound that keeps the tone of your mix.', ['Every frequency compressed on its own, no pumping', 'Every hit keeps its punch and attack', 'ACR clipper and T8 / T9 limiters inside', 'VST3, AU — Windows and macOS']],
+    hz: ['HOUZY', 'Mastering compressor: a dense sound that keeps the tone of your mix.', ['Every frequency compressed on its own, no pumping', 'Every hit keeps its punch and attack', 'ACR clipper and T10 limiter inside', 'VST3, AU — Windows and macOS']],
     fresh: 'New plugin · version 1.0',
     sub: 'Subscription', life: 'Lifetime', mo: '/mo', subNote: 'Cancel any time',
     subTrust: 'Every update included · cancel any time · 14 days free · secure payment on Gumroad',
