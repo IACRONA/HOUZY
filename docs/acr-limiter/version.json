@@ -1,9 +1,24 @@
 {
  "version": "1.0.0",
- "version_win": "1.0.0",
- "version_mac": "1.0.0",
+ "version_win": "1.2.0",
+ "version_mac": "1.2.0",
  "url": "https://acronaaudio.shop/acr-limiter/download/",
  "releases": [
+  {
+   "version": "1.2.0",
+   "date": "2026-12-04",
+   "win": "https://acronawar.gumroad.com/l/acr-trialandupdate",
+   "win_vst3": "https://acronawar.gumroad.com/l/acr-trialandupdate",
+   "mac": "https://acronawar.gumroad.com/l/acr-trialandupdate",
+   "mac_vst3": "https://acronawar.gumroad.com/l/acr-trialandupdate",
+   "mac_au": "https://acronawar.gumroad.com/l/acr-trialandupdate",
+   "notes": {
+    "en": "New T10 limiter, now the default: a clean, solid low end.\nThe bass hits at full strength and stays clean, with no crunch.\nAll bands work together: the kick holds as one sound and the tonal balance doesn't drift.\nAfter each hit the level comes right back, so the kick stays punchy.",
+    "ru": "Новый лимитер T10, теперь по умолчанию: чистый и плотный низ.\nБас звучит в полную силу и остаётся чистым, без хруста.\nВсе полосы работают вместе: кик держится одним звуком, тональный баланс не плывёт.\nПосле удара громкость сразу возвращается, и удар остаётся упругим.",
+    "es": "Nuevo limitador T10, ahora por defecto: un grave limpio y sólido.\nEl bajo suena con toda su fuerza y se mantiene limpio, sin crujidos.\nTodas las bandas trabajan juntas: el kick se mantiene como un solo sonido y el balance tonal no se desplaza.\nTras cada golpe el nivel vuelve enseguida, y el golpe mantiene la pegada.",
+    "pt": "Novo limitador T10, agora padrão: um grave limpo e firme.\nO grave soa com toda a força e continua limpo, sem estalos.\nTodas as bandas trabalham juntas: o kick fica como um só som e o equilíbrio tonal não se desloca.\nDepois de cada golpe o nível volta na hora, e o golpe mantém o punch."
+   }
+  },
   {
    "version": "1.0.0",
    "date": "2026-11-21",
