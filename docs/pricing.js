@@ -3,6 +3,9 @@
 // Regular prices only (Black Friday 2026 ended 27 Nov and was removed 28 Nov, user): ACR LIMITER $35, bundle $79 (anchor $104 = $35 + $69), HOUZY $69 - the same as on Gumroad.
 (function () {
   // only the plugins' own Buy keys: not Become a partner (/affiliates) nor the 4 -> 5 upgrade (/houzy/HOUZY4FRIENDS)
+  // NEW YEAR 2027 (user 14.12.2026): HOUZY $69 -> $45 with code NEWYEAR45 (Gumroad: -$24, ends 31 Dec 23:59 GMT-8 = 07:59 UTC 1 Jan).
+  var NY = Date.now() < Date.UTC(2027, 0, 1, 7, 59);
+  if (!NY) [].forEach.call(document.querySelectorAll('p.promo, p.sale-promo'), function (e) { e.style.display = 'none'; });
   var keys = [].slice.call(document.querySelectorAll('.cta.buy[href$="/l/houzy"], .cta.buy[href$="/l/acr-limiter"]'));
   if (!keys.length) return;
   var ru = (document.documentElement.lang || '').slice(0, 2) === 'ru';
@@ -11,7 +14,7 @@
     acr: ['ACR LIMITER', 'Лимитер для каждой дорожки и шины: громкость без смены тона.', ['Клиппер ACR — импульс вместо среза', 'Лимитер T10 — бас и бочка без хруста', 'TRUE PEAK по умолчанию', 'Лёгкий: на любое число дорожек']],
     both: ['HOUZY + ACR LIMITER', 'HOUZY на мастер, ACR LIMITER на каждую дорожку и шину.', ['Ровная компрессия мастера', 'Громко — и без потери панча и тона', 'Превосходное качество звука', 'Дешевле, чем по отдельности']],
     hz: ['HOUZY', 'Мастеринг-компрессор: плотный звук без смены тона микса.', ['Новая технология компрессии', 'Тон каждого удара не изменяется', 'Встроенный ACR клиппер и лимитер T10', 'Каждая частота сжимается отдельно']],
-    fresh: 'Новый плагин · версия 1.0',
+    fresh: 'Новый плагин · версия 1.0', ny: 'Новый год · до 31 декабря',
     sub: 'Подписка', life: 'Навсегда', mo: '/мес', subNote: 'Отмена в любой момент',
     subTrust: 'Все обновления · отмена в любой момент · 14 дней бесплатно · оплата через Gumroad',
     trust: 'Лицензия навсегда на 2 компьютера · 14 дней бесплатно · возврат 14 дней · оплата через Gumroad', close: 'Закрыть'
@@ -20,7 +23,7 @@
     acr: ['ACR LIMITER', 'A limiter for every track and bus: loudness that keeps the tone.', ['ACR clipper: a pulse instead of a slice', 'T10 limiter: bass and kick without grit', 'TRUE PEAK on by default', 'Light on CPU: use it on any number of tracks']],
     both: ['HOUZY + ACR LIMITER', 'HOUZY for the master, ACR LIMITER for every track and bus.', ['Even compression on the master', 'Loud, without losing punch or tone', 'Loudness and ceiling on any track', 'Costs less than buying them separately']],
     hz: ['HOUZY', 'Mastering compressor: a dense sound that keeps the tone of your mix.', ['Every frequency compressed on its own, no pumping', 'Every hit keeps its punch and attack', 'ACR clipper and T10 limiter inside', 'VST3, AU — Windows and macOS']],
-    fresh: 'New plugin · version 1.0',
+    fresh: 'New plugin · version 1.0', ny: 'New Year offer · until 31 Dec',
     sub: 'Subscription', life: 'Lifetime', mo: '/mo', subNote: 'Cancel any time',
     subTrust: 'Every update included · cancel any time · 14 days free · secure payment on Gumroad',
     trust: 'Lifetime licence for 2 computers · 14 days free · 14-day refund · secure payment on Gumroad', close: 'Close'
@@ -30,11 +33,11 @@
   // s = monthly plan (Gumroad Membership products, see HouseComp claude/x-subscription.md), l = lifetime licence.
   var cards = [
     { t: T.acr, s: { price: '$10', href: G + 'acr-limiter-subscription' },
-      l: { price: '$35', note: T.fresh, href: G + 'acr-limiter' } },   // user 28.11.2026: $35 (Gumroad's price)
+      l: NY ? { price: '$20', was: '$35', tag: '−43%', note: T.ny, href: G + 'acr-limiter/NEWYEAR20' } : { price: '$35', note: T.fresh, href: G + 'acr-limiter' } },   // user 28.11.2026: $35 (Gumroad's price); NY: user 14.12.2026 $20 (code NEWYEAR20, -$15)
     { t: T.both, best: true, s: { price: '$15', was: '$22', tag: '−32%', href: G + 'houzy-acrlimiter-subscription' },   // $22 = $10 + $12
-      l: { price: '$79', was: '$104', tag: '−24%', href: G + 'houzy-acrlimiter' } },   // $104 = $35 + $69
+      l: NY ? { price: '$55', was: '$104', tag: '−47%', note: T.ny, href: G + 'houzy-acrlimiter/NEWYEAR55' } : { price: '$79', was: '$104', tag: '−24%', href: G + 'houzy-acrlimiter' } },   // $104 = $35 + $69; NY: user 14.12.2026 $55 (code NEWYEAR55, -$24)
     { t: T.hz, s: { price: '$12', href: G + 'houzy-subscription' },
-      l: { price: '$69', href: G + 'houzy' } }
+      l: NY ? { price: '$45', was: '$69', tag: '−35%', note: T.ny, href: G + 'houzy/NEWYEAR45' } : { price: '$69', href: G + 'houzy' } }
   ];
   function side(m, c) {   // the parts of a card that change with the switch
     var p = c[m], mo = m === 's' ? '<small>' + esc(T.mo) + '</small>' : '';
