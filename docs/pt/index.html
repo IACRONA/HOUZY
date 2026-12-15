@@ -67,7 +67,7 @@
    ]
   },
   "inLanguage": "pt",
-  "softwareVersion": "5.3.1",
+  "softwareVersion": "5.4.0",
   "datePublished": "2026-10-17",
   "downloadUrl": "https://acronaaudio.shop/download.html",
   "screenshot": "https://acronaaudio.shop/img/plugin/t4/chrome.webp",
@@ -177,19 +177,18 @@
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/vendor/plyr/plyr.css">
-<link rel="stylesheet" href="/site.css?v=20261204a">
+<link rel="preload" as="image" href="/img/plugin/t0/chrome.webp?v=20261202a" type="image/webp" fetchpriority="high" media="(min-width:701px)">
+<link rel="stylesheet" href="/site.css?v=20261215a">
 <script>document.documentElement.classList.add('pt')</script>
 <script src="/vendor/framer-motion/dom.js" defer></script>
 <script src="/orb.js" defer></script>
-<script src="/site.js?v=20261121a" defer></script>
-<script src="/i18n.js?v=20261214a" defer></script>
-<script src="/flurik.js?v=20261116a" defer></script>
-<script src="/plugin.js?v=20261202a" defer></script>
-<script src="/houzy-live.js?v=20261202a" defer></script>
-<script src="/buy.js?v=20261119b" defer></script><script src="/pricing.js?v=20261214b" defer></script>
-<script src="/vendor/plyr/plyr.min.js" defer></script>
-<script src="/video.js?v=20261018d" defer></script>
+<script src="/site.js?v=20261215a" defer></script>
+<script src="/i18n.js?v=20261215a" defer></script>
+<script data-late="/flurik.js?v=20261116a"></script>
+<script data-late="/plugin.js?v=20261202a"></script>
+<script data-late="/houzy-live.js?v=20261202a"></script>
+<script src="/buy.js?v=20261119b" defer></script><script src="/pricing.js?v=20261215a" defer></script>
+<script src="/video.js?v=20261215a" defer></script>
 <script type="application/json" id="i18n-js">{"Before you continue":"Antes de continuar","By using this site and the HOUZY demo you agree to the {terms} and the {eula}. How we handle data is in the {privacy}.":"Ao usar este site e a demo do HOUZY, você concorda com os {terms} e o {eula}. Como tratamos os dados está na {privacy}.","Terms of Use & Sale":"Termos de Uso e Venda (em inglês)","Licence Agreement (EULA)":"Contrato de Licença (EULA, em inglês)","Privacy Policy":"Política de Privacidade (em inglês)","I agree":"Concordo","Coming soon":"Em breve","Original":"Original","Pause":"Pausar","Play":"Tocar","Loading the HOUZY engine…":"Carregando o motor do HOUZY…","Reading {name}…":"Lendo {name}…","Decoding {name}…":"Decodificando {name}…","Please choose an MP3 or WAV file":"Escolha um arquivo MP3 ou WAV","That file is over {mb} MB":"Esse arquivo tem mais de {mb} MB","This file could not be decoded":"Não foi possível decodificar este arquivo","Could not start: {msg}":"Não foi possível iniciar: {msg}","this browser has no AudioWorklet":"este navegador não tem AudioWorklet","the live demo needs the secure (https) version of this page":"a demo ao vivo precisa da versão segura (https) desta página","engine not found":"motor não encontrado","Track removed from this page. It was never uploaded anywhere.":"Faixa removida desta página. Ela nunca foi enviada para lugar nenhum.","demo: first 1:15 of {len}":"demo: primeiros 1:15 de {len}","demo":"demo","{what} — only in the full version":"{what} — só na versão completa","Only in the full version":"Só na versão completa","Oversampling above 16x":"Oversampling acima de 16x","CLASSIC and MODERN":"CLASSIC e MODERN","UPWARD, CHARACTER, CLIP SHAPE and DASH":"UPWARD, CHARACTER, CLIP SHAPE e DASH","Slot {s}":"Slot {s}","Oversampling {n}x · 32x and 64x in the full version":"Oversampling {n}x · 32x e 64x na versão completa","Copied {from} to {to}":"Copiado de {from} para {to}","English, Russian, Spanish and Portuguese in the plugin":"Inglês, russo, espanhol e português no plugin","Language":"Idioma","HOUZY is a new method of compression, invented from scratch. With HOUZY you are buying the best solution there is":"O HOUZY é um novo método de compressão, inventado do zero. Com o HOUZY você compra a melhor solução possível","We don't recommend AMOUNT above 30. Need more loudness? Raise INPUT.":"Não recomendamos subir o AMOUNT acima de 30. Falta volume? Aumente o INPUT."}</script>
 <script type="application/ld+json">
 {
@@ -327,7 +326,7 @@
 <div class="veil" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="brand" href="/pt/" aria-label="HOUZY — página inicial" data-i18n-a="aria-label:91"><img class="logo" src="/img/houzy-logo.webp" width="103" height="35" alt="HOUZY by ACRONA AUDIO" decoding="async"></a>
+  <a class="brand" href="/pt/" aria-label="HOUZY — página inicial" data-i18n-a="aria-label:91"><img class="logo" src="/img/houzy-logo.webp" width="103" height="35" alt="HOUZY by ACRONA AUDIO" fetchpriority="high" decoding="async"></a>
   <input class="navtoggle" type="checkbox" id="nav-open" aria-label="Abrir o menu" data-i18n-a="aria-label:92">
   <label class="scrim" for="nav-open" aria-hidden="true"></label>
   <label class="burger" for="nav-open" aria-hidden="true">
@@ -351,13 +350,13 @@
   <!-- THE PLUGIN WINDOW: the same live panel as plugin.html, first, the sphere under it -->
   <section class="try" id="plugin">
     <div class="head glass" data-reveal>
-      <h1 class="hero-title"><span class="kick" data-i18n="6">HOUZY · ACRONA AUDIO</span><span class="t" data-i18n="7">Um único compressor de masterização para todo tipo de música.</span></h1>
+      <h1 class="hero-title"><span class="kick" data-i18n="6">HOUZY · ACRONA AUDIO</span><span class="t" data-i18n="7">Um único compressor de masterização para todo tipo de música.</span></h1><div class="m-buy"><p class="m-price"><span>HOUZY</span><s>$69</s><b>$45</b></p><a class="cta buy buy-big" href="https://acronawar.gumroad.com/l/houzy" target="_blank" rel="noopener" data-i18n="13">Comprar HOUZY</a></div>
       <p class="lead" data-i18n="8">O HOUZY é um plugin compressor de masterização (VST3, AU) para Windows e macOS. Compressão uniforme em todas as frequências. Trechos altos e baixos são comprimidos da mesma forma.</p>
       <p class="tech4"><a class="tech4-n" href="#top" aria-label="4">4</a><span class="tech4-t" data-i18n="105">Quatro tecnologias criadas do zero, todas em um só plugin: compressão por tom sem ganho comum, um clipper que subtrai os picos em vez de cortá-los, um limitador que move o ganho só nos cruzamentos por zero, e tempos em ciclos de onda e frações de compasso.</span></p>
     </div>
     <div class="soon glass" data-i18n="131">Nova V5.4 (limitador T10)</div>
     <div class="plugin" id="panel" role="img" aria-label="A janela do plugin HOUZY" data-i18n-a="aria-label:95">
-      <img src="/img/plugin/t0/chrome.webp?v=20261202a" width="1480" height="1000" alt="Janela do plugin HOUZY, compressor de masterização" fetchpriority="high" data-i18n-a="alt:96">
+      <img src="/img/plugin/t0/chrome.webp?v=20261202a" width="1480" height="1000" alt="Janela do plugin HOUZY, compressor de masterização" data-i18n-a="alt:96">
       <div class="porb" aria-hidden="true"></div>
       <canvas id="live" aria-hidden="true"></canvas>
       <div class="live-toast" role="status" aria-live="polite"></div>
@@ -487,7 +486,7 @@
       <div class="video-row">
       <div class="video-stage">
         <div class="video-frame">
-          <video id="houzy-video" playsinline controls preload="metadata" poster="/video/houzy-mastering.jpg" width="1132" height="636">
+          <video id="houzy-video" playsinline controls preload="none" data-poster="/video/houzy-mastering.jpg" width="1132" height="636">
             <source src="https://download.acronaaudio.shop/houzy-mastering.mp4" type="video/mp4">
           </video>
         </div>
@@ -609,7 +608,7 @@
         <li><a href="https://music.yandex.ru/artist/5852436" rel="noopener">Yandex Music</a></li>
       </ul>
     </div>
-    <p class="foot-updated" data-i18n="130">Versão 5.3.1 · atualizado em <time datetime="2026-11-21">21 de novembro de 2026</time></p>
+    <p class="foot-updated" data-i18n="130">Versão 5.4.0 · atualizado em <time datetime="2026-12-04">4 de dezembro de 2026</time></p>
     <p class="copy" data-i18n="90">© 2026 ACRONA AUDIO. HOUZY, ACR, T8, T9 e T10 são nomes da ACRONA AUDIO. VST é marca registrada da Steinberg Media Technologies GmbH. Audio Units, Logic Pro e macOS são marcas registradas da Apple Inc. Os demais nomes pertencem aos seus donos.</p>
   </div>
 </footer>

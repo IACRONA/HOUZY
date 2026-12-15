@@ -72,29 +72,6 @@
     if (e.target.closest && !e.target.closest('.tab, .lang-btn') && e.target.closest('a, button, label, summary, [role="button"]')) uiSound('click');   // silent: the language switch; the chapter tabs - their one sound is the octopus grab (owner, 14.10)
   }, true);
 
-  /* ---------- user agreement: asked once, before anything else ----------
-     The first visit shows it as a card in the corner; the site stays usable, the card stays until "I agree".
-     Not shown on the legal pages themselves. */
-  var TERMS = 'houzy-terms', TERMS_V = '1';     // raise TERMS_V when the agreement changes: everyone is asked again
-  var legal = /(terms|eula|privacy|cookies).html$/.test(location.pathname);
-  function termsOk() { try { return localStorage.getItem(TERMS) === TERMS_V; } catch (e) { return true; } }
-  if (!termsOk() && !legal) {
-    var gate = document.createElement('div');
-    gate.className = 'terms-gate';
-    gate.innerHTML = '<div class="terms-card glass" role="dialog" aria-labelledby="terms-h">' +
-      '<p class="kicker">HOUZY</p><h2 id="terms-h">' + T('Before you continue') + '</h2>' +
-      '<p>' + T('By using this site and the HOUZY demo you agree to the {terms} and the {eula}. How we handle data is in the {privacy}.', {
-        terms: '<a href="/terms.html">' + T('Terms of Use & Sale') + '</a>',
-        eula: '<a href="/eula.html">' + T('Licence Agreement (EULA)') + '</a>',
-        privacy: '<a href="/privacy.html">' + T('Privacy Policy') + '</a>' }) + '</p>' +
-      '<button class="cta" type="button">' + T('I agree') + '</button></div>';
-    document.body.appendChild(gate);
-    var agree = gate.querySelector('button');
-    agree.addEventListener('click', function () {
-      try { localStorage.setItem(TERMS, TERMS_V); } catch (e) {}
-      gate.classList.add('out'); setTimeout(function () { gate.remove(); }, 300);
-    });
-  }
   document.addEventListener('click', function (e) {
     if (e.target.closest('.navpanel a')) { var n = document.getElementById('nav-open'); if (n) n.checked = false; }
     var b = e.target.closest('.btn,.pill,.cta');       // glass press flash
@@ -139,6 +116,24 @@
     if (!('IntersectionObserver' in window)) return make();
     var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { make(); io.disconnect(); } }, { rootMargin: '600px 0px' });
     io.observe(st);
+  })();
+
+  /* ---------- late scripts (15.12.2026, mobile LCP) ----------
+     The live plugin panel (flurik.js waves, plugin.js canvases + sphere, houzy-live.js engine UI) used to compile and start before
+     the first paint (measured: it blocked the main thread for seconds on a throttled phone, and the logo / text paint waited for it).
+     The page marks them <script data-late="url">; they are added here, in that order, on the visitor's first touch / scroll / key /
+     mouse move, or 3 s after the page has loaded - whichever comes first. The panel's picture is in the page meanwhile. */
+  (function () {
+    var late = [].slice.call(document.querySelectorAll('script[data-late]'));
+    if (!late.length) return;
+    var EV = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'mousemove'], done = false;
+    function run() {
+      if (done) return; done = true;
+      EV.forEach(function (e) { window.removeEventListener(e, run); });
+      late.forEach(function (s) { var n = document.createElement('script'); n.src = s.getAttribute('data-late'); n.async = false; document.head.appendChild(n); });
+    }
+    EV.forEach(function (e) { window.addEventListener(e, run, { passive: true }); });
+    if (document.readyState === 'complete') setTimeout(run, 3000); else window.addEventListener('load', function () { setTimeout(run, 3000); });
   })();
 
   /* ---------- the stage: tabs left / right of the sphere, the chapter opens in the reading panel on top ----------

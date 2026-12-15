@@ -6,6 +6,7 @@
   // NEW YEAR 2027 (user 14.12.2026): HOUZY $69 -> $45 with code NEWYEAR45 (Gumroad: -$24, ends 31 Dec 23:59 GMT-8 = 07:59 UTC 1 Jan).
   var NY = Date.now() < Date.UTC(2027, 0, 1, 7, 59);
   if (!NY) [].forEach.call(document.querySelectorAll('p.promo, p.sale-promo'), function (e) { e.style.display = 'none'; });
+  if (!NY) [].forEach.call(document.querySelectorAll('.m-price'), function (e) { e.removeChild(e.querySelector('s')); e.querySelector('b').textContent = '$69'; });   // phone first screen: the offer is over
   var keys = [].slice.call(document.querySelectorAll('.cta.buy[href$="/l/houzy"], .cta.buy[href$="/l/acr-limiter"]'));
   if (!keys.length) return;
   var ru = (document.documentElement.lang || '').slice(0, 2) === 'ru';
@@ -17,6 +18,7 @@
     fresh: 'Новый плагин · версия 1.0', ny: 'Новый год · до 31 декабря',
     sub: 'Подписка', life: 'Навсегда', mo: '/мес', subNote: 'Отмена в любой момент',
     subTrust: 'Все обновления · отмена в любой момент · 14 дней бесплатно · оплата через Gumroad',
+    agree: 'Покупая, вы принимаете <a href="/terms.html" target="_blank" rel="noopener">Условия использования и продажи</a> и <a href="/eula.html" target="_blank" rel="noopener">Лицензионное соглашение (EULA)</a>.',
     trust: 'Лицензия навсегда на 2 компьютера · 14 дней бесплатно · возврат 14 дней · оплата через Gumroad', close: 'Закрыть'
   } : {
     title: 'Choose your plugin', buy: 'Buy', best: 'Best value',
@@ -26,6 +28,7 @@
     fresh: 'New plugin · version 1.0', ny: 'New Year offer · until 31 Dec',
     sub: 'Subscription', life: 'Lifetime', mo: '/mo', subNote: 'Cancel any time',
     subTrust: 'Every update included · cancel any time · 14 days free · secure payment on Gumroad',
+    agree: 'By buying you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use &amp; Sale</a> and the <a href="/eula.html" target="_blank" rel="noopener">Licence Agreement (EULA)</a>.',
     trust: 'Lifetime licence for 2 computers · 14 days free · 14-day refund · secure payment on Gumroad', close: 'Close'
   };
   var G = 'https://acronawar.gumroad.com/l/';
@@ -57,7 +60,7 @@
         '<ul>' + c.t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<a class="cta pm-buy m-s" href="' + c.s.href + '" target="_blank" rel="noopener">' + esc(T.buy) + '</a>' +
         '<a class="cta pm-buy m-l" href="' + c.l.href + '" target="_blank" rel="noopener">' + esc(T.buy) + '</a></article>';
-    }).join('') + '</div><p class="pm-trust"><span class="m-s">' + esc(T.subTrust) + '</span><span class="m-l">' + esc(T.trust) + '</span></p></div>';
+    }).join('') + '</div><p class="pm-trust"><span class="m-s">' + esc(T.subTrust) + '</span><span class="m-l">' + esc(T.trust) + '</span></p><p class="pm-agree">' + T.agree + '</p></div>';
   // SWITCH = A COPY OF THE PLUGIN'S HOUZY | HOUZY II (user 01.12.2026; SegmentedSwitch in HouseComp Source/PluginEditor.h):
   // two equal segments, the lit key is a drop of liquid glass drawn between two edges. On a change the edge on the side of
   // travel eases fast (plugin: 0.30 per 60 Hz tick = tau 47 ms), the trailing one slowly (0.13 = tau 120 ms), so the key
