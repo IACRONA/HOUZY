@@ -32,7 +32,7 @@
     trust: 'Lifetime licence for 2 computers · 14 days free · 14-day refund · secure payment on Gumroad', close: 'Close'
   };
   var G = 'https://acronawar.gumroad.com/l/';
-  // SUBSCRIPTION (user 28.11.2026): a "Subscription | Lifetime" switch over the same 3 cards, Subscription first.
+  // SUBSCRIPTION (user 28.11.2026): a "Subscription | Lifetime" switch over the same 3 cards, Lifetime opens first (user 15.12.2026: the page shows the $45 lifetime price).
   // s = monthly plan (Gumroad Membership products, see HouseComp claude/x-subscription.md), l = lifetime licence.
   var cards = [
     { t: T.acr, s: { price: '$10', href: G + 'acr-limiter-subscription' },
@@ -48,10 +48,10 @@
   }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var box = document.createElement('div');
-  box.className = 'pm'; box.hidden = true; box.dataset.m = 's'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.title);
+  box.className = 'pm'; box.hidden = true; box.dataset.m = 'l'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T.title);
   box.innerHTML = '<div class="pm-back"></div><div class="pm-wrap"><button class="pm-x" type="button" aria-label="' + esc(T.close) + '">×</button>' +
     '<p class="pm-title">' + esc(T.title) + '</p>' +
-    '<div class="pm-mode" role="group"><i class="pm-drop" aria-hidden="true"></i><button type="button" data-m="s" aria-pressed="true">' + esc(T.sub) + '</button><button type="button" data-m="l" aria-pressed="false">' + esc(T.life) + '</button></div>' +
+    '<div class="pm-mode" role="group"><i class="pm-drop" aria-hidden="true"></i><button type="button" data-m="s" aria-pressed="false">' + esc(T.sub) + '</button><button type="button" data-m="l" aria-pressed="true">' + esc(T.life) + '</button></div>' +
     '<div class="pm-grid">' + cards.map(function (c) {
       return '<article class="glass pm-card' + (c.best ? ' pm-best' : '') + '">' + (c.best ? '<span class="pm-badge">' + esc(T.best) + '</span>' : '') +
         '<h3>' + esc(c.t[0]) + '</h3><p class="pm-lead">' + esc(c.t[1]) + '</p>' +
