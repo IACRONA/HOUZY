@@ -4,7 +4,7 @@
 
 # HOUZY
 
-<sup>**v5.2.0** · 9 November 2026</sup>
+<sup>**v5.4.0** · 4 December 2026</sup>
 
 **One mastering compressor for every kind of music**
 
@@ -13,7 +13,7 @@ Four original technologies: **HOUZY** — compresses every tone on its own, with
 **T10** — a limiter that keeps the low end clean and solid: the bass at full strength, no crunch,
 **CYCLES / NOTE** — attack in wave cycles, release in fractions of a bar.
 
-[![Version](https://img.shields.io/badge/version-5.2.0-8dcad4?style=flat-square)]()
+[![Version](https://img.shields.io/badge/version-5.4.0-8dcad4?style=flat-square)]()
 [![Windows](https://img.shields.io/badge/Windows-VST3-8dcad4?style=flat-square)]()
 [![macOS](https://img.shields.io/badge/macOS-VST3%20%2B%20AU-8dcad4?style=flat-square)]()
 [![Trial](https://img.shields.io/badge/14--day%20trial-free-3ddc84?style=flat-square)]()
@@ -39,8 +39,12 @@ feature unlocked, then a one-time **$69** for a lifetime licence on two computer
 
 </div>
 
-### What's in HOUZY 5.2
+### What's in HOUZY 5.4
 
+- **New T10 limiter, the default** — a clean, solid low end: the bass at full strength with no
+  crunch, the kick stays one sound, the tonal balance doesn't drift. T8, T9 and T10 on one switch
+- **Live themes** — FLURIK, WARPIK and AURORIK flow slowly behind the glass; the graphics card
+  draws them, the CPU stays on the sound
 - **HOUZY II, rebuilt** — the bands work as one team: the tone stays as it was, every range is
   evened out, the punch of every hit is kept, and the level no longer drifts
 - **MIX & MASTER** — a catalogue of mixing and mastering engineers right inside the plugin:
@@ -49,23 +53,15 @@ feature unlocked, then a one-time **$69** for a lifetime licence on two computer
 - **CLEAN L phase mode** — the clarity of LINEAR with a kick that hits more distinctly
 - **A release that does what it says** — BEAT lets go in exactly the time you set, SMART lets go
   of fading sounds earlier
-- **T6 | T8 limiter**, oversampling 8x by default and running only when there is something to cut
+- **TRUE PEAK on by default**, oversampling 8x by default and running only when there is something to cut
 - **2.5 times lighter on the CPU** — from about 12 % of a core to under 5 %
 - **Liquid Glass design** — translucent glass panels, a living liquid sphere in the centre that
   breathes with your music, five themes under **THEMES**, four sphere colours under **UI**
 - **Meters you can trust** — RMS and LUFS to the broadcast standard (ITU-R BS.1770-4)
-- **A manual inside the plugin** and an interface in **four languages** — English, Russian,
-  Spanish and Portuguese
+- **A manual inside the plugin** and an interface in **seven languages** — English, Russian,
+  Spanish, Portuguese, Polish, Japanese and German
 - **AMOUNT starts at 0** (HOUZY changes nothing until you ask), a bug report button in the plugin
 - **macOS** — VST3 and AU, Universal (Apple Silicon and Intel)
-
-### Coming in 5.3
-
-- **New live themes** — FLURIK, WARPIK and AURORIK: the background moves behind the glass
-- **A third limiter, T9** — T6, T8 or T9 on one switch. T9 limits the sub and the low band by
-  their envelope, so the lowest octaves stay clean
-- **The interface in seven languages** — Polish, Japanese and German join the four
-- **UPWARD** reworked, **TRUE PEAK on by default**, and a cleaner HOUZY II chain
 
 > **Using HOUZY 4.8?** The **UPDATE** badge in the plugin now opens the download page on
 > our website. Your 4.8 keeps working as before, and your projects open in HOUZY 5.
@@ -252,8 +248,7 @@ position of the switch.
 - **AUTO GAIN** (on by default) — measures how much the compression took and gives back
   exactly that, so the output stays as loud as the input. Switch it off and nothing is
   added back: you set the level with INPUT
-- **Spectral limiter** — T8, T9 or **T10** (the default), so a peak in the bass
-  does not duck the highs
+- **Spectral limiter** — T8, T9 or **T10** (the default) on six bands
 - **Phase** — LINEAR, NATURAL or **CLEAN L** (the clarity of LINEAR with a more distinct kick)
 - **MIX & MASTER** — a catalogue of mixing and mastering engineers with their tracks and a
   live chat, inside the plugin
@@ -266,15 +261,15 @@ position of the switch.
   compensation
 - **ALL MIX** — 6 bands (SUB · LOW · LO-MID · MID · HI-MID · HIGH) with their own
   compression knobs and their own level (−6…+6 dB) feeding each band
-- **TP** — true peak on the OUTPUT knob, for the final export to streaming and MP3
+- **TP** — true peak on the OUTPUT knob (on by default), for the final export to streaming and MP3
 - **PRESETS** — DEFAULT, SNOOZE, SMOOTH, SMOOTHIE, SUSHI, SQUISHY, from gentle to dense. The
   list stays open so you can click through and compare by ear
-- **A / B** — two settings slots, compared at matched loudness
+- **A / B** — two settings slots; the **=** between them copies A to B or B to A
 - **Oversampling 4x…64x** (8x by default, and it runs only when the safety clipper has
   something to cut), **LOOKAHEAD** for the limiter
 - **Meters** — RMS and LUFS, a gain-reduction graph per stage and a live waveform
-- **English, Russian, Spanish and Portuguese** interface (HOUZY 5; 4.8 has English and
-  Russian), language follows the system on first run. Polish, Japanese and German in 5.3
+- Interface in **English, Russian, Spanish, Portuguese, Polish, Japanese and German** (4.8 has
+  English and Russian), language follows the system on first run
 - **Update check** — a small UPDATE badge lights up when a new version is out; it can be
   switched off in the ACRONA AUDIO card
 
@@ -332,6 +327,24 @@ locked.
 ---
 
 ## What's new
+
+## v5.4.0 · 4 December 2026
+
+- **New T10 limiter, now the default** — a clean, solid low end: the bass hits at full strength
+  and stays clean, with no crunch
+- **All bands work together** — the kick holds as one sound and the tonal balance doesn't drift
+- **After each hit the level comes right back**, so the kick stays punchy
+
+## v5.3.1 · 21 November 2026
+
+- **Live themes** — FLURIK (the new default), WARPIK and AURORIK
+- **T9 limiter** — on bass and kick the gain follows the wave's envelope. T8 became cleaner: its
+  zero-crossing step is now a smooth glide
+- **TRUE PEAK is on by default** (older projects open as they were saved)
+- **HOUZY II** — the highs no longer breathe with the bass, UPWARD gives exactly what you set,
+  an ALL MIX band knob moves only its own band
+- **Seven languages** — Polish, Japanese and German added
+- **MIX & MASTER** — every catalogue track plays at the same loudness
 
 ## v5.2.0 · 9 November 2026
 
