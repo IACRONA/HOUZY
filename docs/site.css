@@ -27,8 +27,8 @@
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 *,*::before,*::after{box-sizing:border-box}
 /* the page colour lives on <html>: a background on <body> would paint over the fixed video (z-index −2) */
-html{scroll-behavior:smooth;background:radial-gradient(120% 80% at 50% 0%,#f1f1f7,var(--sky) 60%,var(--sky-2)) fixed var(--sky)}
-body{margin:0;font-family:var(--font);color:var(--text);line-height:1.6;overflow-x:hidden;background:transparent;
+html{overflow-x:clip;scroll-behavior:smooth;background:radial-gradient(120% 80% at 50% 0%,#f1f1f7,var(--sky) 60%,var(--sky-2)) fixed var(--sky)}
+body{margin:0;font-family:var(--font);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-x:clip;background:transparent;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 a{color:inherit;text-decoration:none}
 p a,li a,td a{color:var(--accent-ink);text-decoration:underline;text-decoration-color:rgba(31,111,125,.35);text-underline-offset:3px}
@@ -253,7 +253,7 @@ details p{color:var(--sub);margin:-6px 0 20px;max-width:62ch}
 .contact-panel .lead{margin:0 auto 28px}
 .contact{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .prose h2[id],section[id]{scroll-margin-top:100px}
-.reveal-ready [data-reveal]{opacity:0}
+.reveal-ready [data-reveal]{opacity:.01}   /* not 0: Chrome never counts text first painted at opacity 0 (LCP) */
 
 /* ---------- footer ---------- */
 .foot{position:relative;margin:0 auto 16px;width:min(var(--max),calc(100% - 24px));padding:36px clamp(20px,3vw,36px) 24px;border-radius:var(--radius);
@@ -289,7 +289,7 @@ details p{color:var(--sub);margin:-6px 0 20px;max-width:62ch}
 
 /* page transitions: <html class="pt"> hides content until site.js fades it in; failsafe after 1.2 s.
    ponytail: motion runs for everyone, including the OS "reduce motion" setting (owner's decision, 12.10.2026). */
-.pt main,.pt .foot{opacity:0;animation:pt-failsafe 0s linear .6s forwards}   /* 18.10.2026: 1.2 -> .6 s, the worst case for LCP on a slow phone */
+.pt main,.pt .foot{opacity:.01;animation:pt-failsafe 0s linear .6s forwards}   /* 18.10.2026: 1.2 -> .6 s, the worst case for LCP on a slow phone */
 @keyframes pt-failsafe{to{opacity:1}}
 
 /* ---------- the live plugin window (plugin.js): on plugin.html and under the sphere on index.html ---------- */

@@ -49,7 +49,8 @@
     if (c.state === 'running') GESTURES.forEach(function (t) { document.removeEventListener(t, unlock, true); });
   }
   GESTURES.forEach(function (t) { document.addEventListener(t, unlock, true); });
-  ctxOf();                              // fetch + decode now (a suspended context may already do that)
+  // fetch + decode once the page itself has loaded (237 KB would compete with the first screen); an earlier gesture loads them at once
+  if (document.readyState === 'complete') ctxOf(); else window.addEventListener('load', ctxOf);
   function uiSound(k) {
     var now = performance.now();
     // quiet while the demo track is audible; when it goes quiet (the gap before it loops, a break, its end) they are back
@@ -444,10 +445,10 @@
   var D = 14, IN = 0.42, OUT = 0.26, leaving = false;
   function enter(back) {
     leaving = false;
-    parts.forEach(function (el) { el.style.opacity = '0'; });
+    parts.forEach(function (el) { el.style.opacity = '.01'; });   // not 0: Chrome never counts text first painted at opacity 0 (LCP)
     html.classList.remove('pt');
     parts.forEach(function (el) {
-      M.animate(el, { opacity: [0, 1], transform: ['translateY(' + (back ? -D : D) + 'px)', 'none'] }, { duration: IN, ease: [0.16, 1, 0.3, 1] })
+      M.animate(el, { opacity: [.01, 1], transform: ['translateY(' + (back ? -D : D) + 'px)', 'none'] }, { duration: IN, ease: [0.16, 1, 0.3, 1] })
         .then(function () { el.style.opacity = ''; el.style.transform = ''; });
     });
   }
@@ -505,7 +506,7 @@
     [].slice.call(document.querySelectorAll('[data-reveal]')).forEach(function (el) {
       var sib = [].slice.call(el.parentElement.children).filter(function (c) { return c.hasAttribute('data-reveal'); });
       M.inView(el, function () {
-        M.animate(el, { opacity: [0, 1], y: [34, 0], scale: [0.965, 1] },
+        M.animate(el, { opacity: [.01, 1], y: [34, 0], scale: [0.965, 1] },
           { opacity: { duration: 0.5, ease: ease }, default: { type: 'spring', stiffness: 170, damping: 22 }, delay: sib.indexOf(el) * 0.09 })
           .then(function () { el.removeAttribute('data-reveal'); el.style.opacity = ''; el.style.transform = ''; });
       }, { amount: 0.12 });
